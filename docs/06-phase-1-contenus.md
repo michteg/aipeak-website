@@ -4,17 +4,17 @@ Livré le 17/10/2026. Tous les contenus réels de www.aipeak.io (EN et FR) sont 
 
 ## Ce qui a été repris
 
-| Élément                                                                               | Source sur l'ancien site                       | Emplacement dans le dépôt                              |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
-| Logo officiel (bleu `#0F80C7`)                                                        | `pBGpno…png` (3033 × 912 px), vectorisé en SVG | `src/components/Logo.astro`                            |
-| 8 services : titre, aperçu, caractéristiques clés, avantages, EN et FR                | `/service/*` et `/fr/service/*`                | `src/content/services/{en,fr}/*.md`                    |
-| Photos des 8 services                                                                 | Images des cartes de la page Services          | `src/assets/images/services/`                          |
-| Accueil : accroche, avantages, méthode en 3 étapes, chiffres, « Notre histoire », CTA | `/` et `/fr/`                                  | `src/i18n/pages.ts`                                    |
-| À propos : histoire, portrait de Michaud TEGERA, citation, chiffres, garanties        | `/about` et `/fr/about`                        | `src/i18n/pages.ts`, `src/components/AboutPage.astro`  |
-| Équipe (4 personnes, rôles et photos)                                                 | Section « Our team members »                   | `src/data/team.ts`, `src/assets/images/team/`          |
-| Contact : texte, téléphone, bureau de Kigali                                          | `/contact`                                     | `src/components/ContactPage.astro`, `src/data/site.ts` |
-| CGV complètes (préambule et 10 articles), EN et FR                                    | Page CGV                                       | `src/content/legal/{en,fr}/terms.md`                   |
-| Photos d'ambiance (hero, méthode, appel, support, équipe, bureau)                     | Accueil, À propos, Contact                     | `src/assets/images/photos/`                            |
+| Élément                                                                               | Source sur l'ancien site                                                                      | Emplacement dans le dépôt                              |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Logo                                                                                  | Michaud préfère le logo créé en phase 0 (sommet orange sur carré marine) à l'ancien logo bleu | `src/components/Logo.astro`                            |
+| 8 services : titre, aperçu, caractéristiques clés, avantages, EN et FR                | `/service/*` et `/fr/service/*`                                                               | `src/content/services/{en,fr}/*.md`                    |
+| Photos des 8 services                                                                 | Images des cartes de la page Services                                                         | `src/assets/images/services/`                          |
+| Accueil : accroche, avantages, méthode en 3 étapes, chiffres, « Notre histoire », CTA | `/` et `/fr/`                                                                                 | `src/i18n/pages.ts`                                    |
+| À propos : histoire, portrait de Michaud TEGERA, citation, chiffres, garanties        | `/about` et `/fr/about`                                                                       | `src/i18n/pages.ts`, `src/components/AboutPage.astro`  |
+| Équipe (4 personnes, rôles et photos)                                                 | Section « Our team members »                                                                  | `src/data/team.ts`, `src/assets/images/team/`          |
+| Contact : texte, téléphone, bureau de Kigali                                          | `/contact`                                                                                    | `src/components/ContactPage.astro`, `src/data/site.ts` |
+| CGV complètes (préambule et 10 articles), EN et FR                                    | Page CGV                                                                                      | `src/content/legal/{en,fr}/terms.md`                   |
+| Photos d'ambiance (hero, méthode, appel, support, équipe, bureau)                     | Accueil, À propos, Contact                                                                    | `src/assets/images/photos/`                            |
 
 Les images sources ont été réduites à 1 920 px maximum et converties en WebP (1,8 Mo au total contre 32 Mo à l'origine). Astro génère ensuite plusieurs tailles par image selon l'écran.
 
