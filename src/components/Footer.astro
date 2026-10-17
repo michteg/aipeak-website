@@ -1,0 +1,78 @@
+---
+import Logo from './Logo.astro';
+import type { Locale } from '../i18n/ui';
+import { pagePath, useTranslations } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-navy-900 text-white">
+  <div class="container-site grid gap-10 py-14 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <Logo inverted />
+      <p class="mt-4 max-w-sm text-white/80">{t('footer.tagline')}</p>
+    </div>
+    <nav aria-label={t('footer.company')}>
+      <h2 class="font-display text-base text-white">{t('footer.company')}</h2>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a class="text-white/85 hover:text-white" href={pagePath(locale, 'services')}>
+            {t('nav.services')}
+          </a>
+        </li>
+        <li>
+          <a class="text-white/85 hover:text-white" href={pagePath(locale, 'about')}>
+            {t('nav.about')}
+          </a>
+        </li>
+        <li>
+          <a class="text-white/85 hover:text-white" href={pagePath(locale, 'contact')}>
+            {t('nav.contact')}
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="font-display text-base text-white">{t('footer.office')}</h2>
+      <address class="mt-4 not-italic text-white/85">
+        {site.city}
+        <br />
+        <a class="text-white/85 hover:text-white" href={site.phone.href}>
+          {site.phone.display}
+        </a>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col gap-3 py-6 text-sm text-white/75 md:flex-row md:justify-between">
+      <p>
+        © {year} AiPeak. {t('footer.rights')}
+      </p>
+      <nav aria-label={t('footer.legal')}>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li>
+            <a class="text-white/75 hover:text-white" href={pagePath(locale, 'legal')}>
+              {t('page.legal')}
+            </a>
+          </li>
+          <li>
+            <a class="text-white/75 hover:text-white" href={pagePath(locale, 'privacy')}>
+              {t('page.privacy')}
+            </a>
+          </li>
+          <li>
+            <a class="text-white/75 hover:text-white" href={pagePath(locale, 'terms')}>
+              {t('page.terms')}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

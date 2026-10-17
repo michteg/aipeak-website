@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/lexend/wght.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+
+/* Design tokens — see docs/03-plan-developpement.md §3. Contrast ratios are against white. */
+@theme {
+  --color-navy-950: #13252b;
+  --color-navy-900: #1f3942; /* brand navy, 12.2:1 */
+  --color-navy-700: #447384;
+  --color-slate-600: #5a6b71; /* secondary text, 5.2:1 on #f7f7f7 */
+  --color-accent-700: #b93e1a; /* CTA background, 5.6:1 */
+  --color-accent-800: #9a3315;
+  --color-accent-500: #f65d36; /* decorative only, never behind text */
+  --color-link-700: #0b6fa8; /* links, 5.5:1 */
+  --color-surface: #f7f7f7;
+  --color-ink: #0f1c20;
+
+  --font-display: 'Lexend Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
+  --text-display--line-height: 1.08;
+
+  --container-site: 80rem;
+}
+
+@layer base {
+  html {
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply text-base leading-relaxed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-navy-900;
+    text-wrap: balance;
+  }
+  a {
+    @apply text-link-700 underline-offset-4;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-link-700;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-(--container-site) px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold no-underline transition-colors duration-200;
+}
+
+@utility btn-primary {
+  @apply btn bg-accent-700 text-white hover:bg-accent-800;
+}
+
+@utility btn-secondary {
+  @apply btn border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white;
+}

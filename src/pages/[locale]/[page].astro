@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { locales, pageSlugs, type Locale, type PageId } from '../../i18n/ui';
+import { alternatesFor, useTranslations } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  // Top-level pages that only hold placeholder content until phase 3.
+  const placeholderPages: PageId[] = ['about', 'contact', 'legal', 'privacy', 'terms'];
+  return locales.flatMap((locale) =>
+    placeholderPages.map((id) => ({
+      params: { locale, page: pageSlugs[id][locale] },
+      props: { id },
+    })),
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const { id } = Astro.props;
+const t = useTranslations(locale);
+const title = t(`page.${id as Exclude<PageId, 'home' | 'services'>}`);
+---
+
+<BaseLayout locale={locale} title={title} alternates={alternatesFor(id)}>
+  <Placeholder locale={locale} title={title} />
+</BaseLayout>

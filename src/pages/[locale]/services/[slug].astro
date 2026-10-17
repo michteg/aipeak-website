@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { locales, type Locale } from '../../../i18n/ui';
+import { alternatesFor } from '../../../i18n/utils';
+import { services } from '../../../data/services';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    services.map((service) => ({ params: { locale, slug: service.slug }, props: { service } })),
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const { service } = Astro.props;
+---
+
+<BaseLayout
+  locale={locale}
+  title={service.title[locale]}
+  alternates={alternatesFor('services', service.slug)}
+>
+  <Placeholder locale={locale} title={service.title[locale]} />
+</BaseLayout>

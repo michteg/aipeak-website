@@ -1,0 +1,127 @@
+---
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import type { Locale } from '../i18n/ui';
+import { pagePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  alternates: Record<Locale, string>;
+}
+const { locale, alternates } = Astro.props;
+const t = useTranslations(locale);
+const current = Astro.url.pathname;
+const links = [
+  { href: pagePath(locale, 'services'), label: t('nav.services') },
+  { href: pagePath(locale, 'about'), label: t('nav.about') },
+  { href: pagePath(locale, 'contact'), label: t('nav.contact') },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
+  <div class="container-site flex h-16 items-center justify-between gap-4">
+    <a
+      href={pagePath(locale, 'home')}
+      class="no-underline"
+      aria-label={`AiPeak · ${t('nav.home')}`}
+    >
+      <Logo />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-8 font-semibold">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={current.startsWith(l.href) ? 'page' : undefined}
+              class="text-navy-900 no-underline hover:underline aria-[current=page]:underline"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-4 lg:flex">
+      <LanguageSwitcher locale={locale} alternates={alternates} />
+      <a href={pagePath(locale, 'contact')} class="btn-primary">
+        {t('cta.book')}
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-navy-900 lg:hidden"
+      data-menu-open
+      aria-haspopup="dialog"
+      aria-controls="mobile-menu"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="size-6"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      <span class="sr-only">{t('nav.menu')}</span>
+    </button>
+  </div>
+
+  <dialog
+    id="mobile-menu"
+    class="m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 backdrop:bg-navy-950/40 lg:hidden"
+    aria-label={t('nav.menu')}
+  >
+    <div class="container-site flex h-16 items-center justify-between">
+      <Logo />
+      <button
+        type="button"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-navy-900"
+        data-menu-close
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-6"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+        <span class="sr-only">{t('nav.close')}</span>
+      </button>
+    </div>
+    <nav aria-label="Main" class="container-site pt-6">
+      <ul class="flex flex-col gap-2 font-display text-2xl">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} class="block py-3 text-navy-900 no-underline">
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-8 flex flex-col gap-6">
+        <a href={pagePath(locale, 'contact')} class="btn-primary w-full">
+          {t('cta.book')}
+        </a>
+        <LanguageSwitcher locale={locale} alternates={alternates} />
+      </div>
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  const dialog = document.getElementById('mobile-menu') as HTMLDialogElement | null;
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dialog?.showModal());
+  dialog?.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
+</script>

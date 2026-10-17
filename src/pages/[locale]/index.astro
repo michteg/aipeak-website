@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, type Locale } from '../../i18n/ui';
+import { alternatesFor, pagePath, useTranslations } from '../../i18n/utils';
+import { pillars, services } from '../../data/services';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} alternates={alternatesFor('home')}>
+  <section class="relative overflow-hidden bg-navy-900 text-white">
+    <!-- Phase 4: the 3D summit scene mounts here as a deferred island, over a static AVIF poster. -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_80%_110%,rgb(246_93_54/0.35),transparent)]"
+      aria-hidden="true"
+    ></div>
+    <div class="container-site relative py-24 md:py-36">
+      <p class="font-semibold text-white/80">{t('hero.eyebrow')}</p>
+      <h1 class="mt-4 max-w-4xl text-(length:--text-display) leading-(--text-display--line-height) text-white">
+        {t('hero.title')}
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-white/85 md:text-xl">{t('hero.lead')}</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href={pagePath(locale, 'contact')} class="btn-primary">
+          {t('cta.book')}
+        </a>
+        <a
+          href={pagePath(locale, 'services')}
+          class="btn border border-white/70 text-white hover:bg-white hover:text-navy-900"
+        >
+          {t('cta.services')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-20">
+    <h2 class="text-3xl md:text-4xl">{t('nav.services')}</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {(Object.keys(pillars) as (keyof typeof pillars)[]).map((p) => (
+        <article class="rounded-2xl border border-black/10 bg-surface p-6">
+          <h3 class="text-xl">{pillars[p][locale]}</h3>
+          <ul class="mt-4 space-y-2">
+            {services
+              .filter((s) => s.pillar === p)
+              .map((s) => (
+                <li>
+                  <a href={pagePath(locale, 'services', s.slug)}>{s.title[locale]}</a>
+                </li>
+              ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { locales, type Locale } from '../../../i18n/ui';
+import { alternatesFor, pagePath, useTranslations } from '../../../i18n/utils';
+import { services } from '../../../data/services';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} title={t('page.services')} alternates={alternatesFor('services')}>
+  <Placeholder locale={locale} title={t('page.services')}>
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+      {services.map((s) => (
+        <li>
+          <a href={pagePath(locale, 'services', s.slug)}>{s.title[locale]}</a>
+        </li>
+      ))}
+    </ul>
+  </Placeholder>
+</BaseLayout>

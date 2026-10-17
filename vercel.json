@@ -1,0 +1,202 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "trailingSlash": true,
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "(?i)^fr.*"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/fr",
+      "destination": "/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/service/business-strategy-01",
+      "destination": "/en/services/business-strategy/",
+      "permanent": true
+    },
+    {
+      "source": "/service/finance-management-02",
+      "destination": "/en/services/finance-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/small-business-03",
+      "destination": "/en/services/small-business/",
+      "permanent": true
+    },
+    {
+      "source": "/service/growth-planner-04",
+      "destination": "/en/services/growth-planner/",
+      "permanent": true
+    },
+    {
+      "source": "/service/project-management-05",
+      "destination": "/en/services/project-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/entrepreneur-growth-support-06",
+      "destination": "/en/services/entrepreneur-growth-support/",
+      "permanent": true
+    },
+    {
+      "source": "/service/government-project-consultation-07",
+      "destination": "/en/services/government-project-consultation/",
+      "permanent": true
+    },
+    {
+      "source": "/service/global-business-strategy-08",
+      "destination": "/en/services/global-business-strategy/",
+      "permanent": true
+    },
+    {
+      "source": "/service",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/service/:path*",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/en/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/story/:path*",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/business-strategy-01",
+      "destination": "/fr/services/business-strategy/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/finance-management-02",
+      "destination": "/fr/services/finance-management/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/small-business-03",
+      "destination": "/fr/services/small-business/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/growth-planner-04",
+      "destination": "/fr/services/growth-planner/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/project-management-05",
+      "destination": "/fr/services/project-management/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/entrepreneur-growth-support-06",
+      "destination": "/fr/services/entrepreneur-growth-support/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/government-project-consultation-07",
+      "destination": "/fr/services/government-project-consultation/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/global-business-strategy-08",
+      "destination": "/fr/services/global-business-strategy/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service",
+      "destination": "/fr/services/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/service/:path*",
+      "destination": "/fr/services/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/about",
+      "destination": "/fr/a-propos/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/contact",
+      "destination": "/fr/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/:path*",
+      "destination": "/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/story/:path*",
+      "destination": "/fr/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    }
+  ]
+}
