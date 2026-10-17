@@ -3,15 +3,17 @@ title: 'Growth Planner'
 order: 4
 pillar: strategy
 image: ../../../assets/images/services/growth-planner.webp
-summary: "AiPeak's Growth Planner equips businesses with the strategic foresight necessary for meaningful expansion."
+summary: 'A concrete growth plan: which markets, which offers, which resources and in what order.'
 features:
-  - title: 'Customized Growth Modeling'
-    text: "Crafting personalized growth blueprints that reflect your business's unique value proposition and target market demographics."
-  - title: 'Strategic Market Analysis'
-    text: 'In-depth market research to identify and capitalize on growth opportunities.'
-  - title: 'Operational Scaling Strategies'
-    text: 'Action plans for scaling operations efficiently, focusing on process optimization and technology integration.'
-benefits: "Engaging with AiPeak's Growth Planner service ensures a partnership that values not just growth, but sustainable and strategic advancement. Unlock new levels of success and market reach, fortified by expert guidance and innovative strategies."
+  - title: 'Growth model'
+    text: 'Scenarios built on your value proposition and your target customers.'
+  - title: 'Market study'
+    text: 'Research to spot the most promising opportunities and size them.'
+  - title: 'Scaling your operations'
+    text: 'A plan to grow your team, processes and tools without breaking what works.'
+benefits: 'You grow on purpose, with milestones you can measure, instead of by chance.'
 ---
 
-AiPeak's Growth Planner equips businesses with the strategic foresight necessary for meaningful expansion. Our service offers a meticulous analysis of growth avenues, comprehensive market entry strategies, and resource allocation models that optimize operational potential.
+Growing too fast can be as risky as not growing at all. We help you choose where to grow and how fast.
+
+You get a plan with clear milestones, the resources each step needs and the indicators to follow.

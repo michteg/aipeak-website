@@ -1,17 +1,19 @@
 ---
-title: 'Consultation sur les projets gouvernementaux'
+title: 'Conseil aux projets publics'
 order: 7
 pillar: entrepreneurs
 image: ../../../assets/images/services/government-project-consultation.webp
-summary: "Le service de consultation sur les projets gouvernementaux d'AiPeak offre une expertise dans les projets du secteur public avec un accent unique sur la mise en œuvre de biens publics numériques."
+summary: 'Un accompagnement des projets du secteur public, avec une expertise en biens publics numériques.'
 features:
-  - title: 'Mise en œuvre de biens publics numériques'
-    text: "Spécialisé dans l'apport d'innovation numérique aux projets du secteur public."
-  - title: 'Stratégies gouvernementales personnalisées'
-    text: "Consulting sur mesure pour s'aligner sur les objectifs et les réglementations du secteur public."
-  - title: 'Gestion efficace de projet'
-    text: 'Compétent pour superviser les projets gouvernementaux de la conception à la réalisation.'
-benefits: "Choisir AiPeak pour la consultation sur les projets gouvernementaux signifie investir dans des projets du secteur public avancés et impactants, en veillant à ce qu'ils soient livrés avec la plus grande efficacité et pertinence."
+  - title: 'Biens publics numériques'
+    text: 'Conception et déploiement de solutions numériques ouvertes pour les services publics.'
+  - title: 'Stratégie pour le secteur public'
+    text: 'Des conseils alignés sur les politiques publiques, les règles et les marchés publics.'
+  - title: 'Conduite de projet'
+    text: 'Le pilotage des projets publics, de la conception à la livraison.'
+benefits: 'Vos projets publics sont menés efficacement, avec un impact durable pour les personnes qu’ils servent.'
 ---
 
-Le service de consultation sur les projets gouvernementaux d'AiPeak offre une expertise dans les projets du secteur public avec un accent unique sur la mise en œuvre de biens publics numériques. Nous combinons des solutions numériques modernes aux besoins du gouvernement, garantissant des résultats de projet impactants et efficaces.
+Les projets publics ont leurs propres contraintes : des règles, de nombreux acteurs et une obligation de résultats. Nous les connaissons.
+
+Nous aidons les institutions et leurs partenaires à concevoir et à livrer leurs projets, en particulier des biens publics numériques utiles aux citoyens dans la durée.

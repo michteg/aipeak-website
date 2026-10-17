@@ -1,17 +1,19 @@
 ---
-title: 'Stratégie commerciale mondiale'
+title: 'Stratégie internationale'
 order: 8
 pillar: strategy
 image: ../../../assets/images/services/global-business-strategy.webp
-summary: "Le service de Stratégie Commerciale Mondiale d'AiPeak est une suite complète conçue pour les entreprises visant à faire leur marque sur la scène internationale."
+summary: 'Se développer au-delà de vos frontières : nouveaux marchés, fusions et acquisitions, partenariats.'
 features:
-  - title: 'Planification de l’expansion internationale'
-    text: "Nous proposons des stratégies approfondies, axées sur l'identification et la capitalisation des opportunités du marché mondial, adaptées aux forces et à la vision uniques de votre entreprise."
-  - title: 'Conseil en fusions et acquisitions (M&A)'
-    text: "Notre service comprend des conseils d'experts sur les fusions et acquisitions, couvrant tout, de la diligence raisonnable initiale aux dernières étapes de l'intégration, garantissant une transition fluide et des synergies maximisées."
-  - title: 'Analyse des marchés transfrontaliers'
-    text: 'Nous menons des analyses complètes des tendances du marché international, fournissant des informations qui éclairent les décisions stratégiques et exploitent les opportunités dans de nouveaux marchés.'
-benefits: "Recourir au service de Stratégie Commerciale Mondiale d'AiPeak équipe votre entreprise d'un avantage stratégique dans la navigation sur le marché mondial. Notre approche garantit que vos entreprises internationales ne sont pas seulement réussies, mais aussi alignées sur vos objectifs commerciaux plus larges, favorisant une croissance à long terme et un leadership sur le marché dans un contexte mondial."
+  - title: 'Expansion internationale'
+    text: 'Choisir les bons marchés et la bonne façon d’y entrer, selon vos forces.'
+  - title: 'Fusions et acquisitions'
+    text: "Un accompagnement de l'audit préalable à l'intégration, pour que l'opération crée une vraie valeur."
+  - title: 'Analyse des marchés étrangers'
+    text: 'Tendances, réglementations et concurrence de vos marchés cibles, expliquées clairement.'
+benefits: 'Vous abordez de nouveaux marchés avec un plan clair et moins de surprises, en cohérence avec votre stratégie globale.'
 ---
 
-Le service de Stratégie Commerciale Mondiale d'AiPeak est une suite complète conçue pour les entreprises visant à faire leur marque sur la scène internationale. Ce service combine notre profonde compréhension des dynamiques du marché mondial avec notre expertise en planification stratégique pour les acquisitions et expansions d'entreprises. Nous fournissons un cadre solide aux entreprises pour naviguer dans des marchés internationaux complexes, garantissant non seulement une entrée, mais aussi une croissance durable et un avantage concurrentiel.
+Aller à l'international est une étape importante. Notre fondateur a piloté des fusions d'entreprises et des projets multinationaux, et nous mettons cette expérience à votre service.
+
+Que vous visiez la Communauté d'Afrique de l'Est, le reste du continent ou au-delà, nous vous aidons à vous préparer et à réussir.

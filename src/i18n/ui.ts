@@ -19,9 +19,9 @@ export type PageId = keyof typeof pageSlugs;
 
 export const ui = {
   en: {
-    'meta.title': 'AiPeak · Business & financial consulting',
+    'meta.title': 'AiPeak · Business & financial consulting in Kigali',
     'meta.description':
-      'AiPeak offers tailored business and financial consulting, focusing on investment opportunities and strategic growth for entrepreneurs and enterprises.',
+      'AiPeak helps entrepreneurs, SMEs and public institutions grow with clear strategy, sound finances and disciplined execution.',
     'nav.home': 'Home',
     'nav.services': 'Services',
     'nav.about': 'About',
@@ -29,12 +29,11 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.close': 'Close menu',
     'nav.language': 'Language',
-    'cta.book': 'Get a free consultation',
+    'cta.book': 'Book a free 30-min call',
     'cta.services': 'Explore our services',
     skip: 'Skip to content',
     'legal.updated': 'Last updated:',
-    'footer.tagline':
-      'AiPeak is dedicated to guiding businesses towards achieving their strategic and financial goals. Our advisory services are built on innovation, expert insights and a commitment to entrepreneurial success.',
+    'footer.tagline': 'AiPeak guides businesses towards their strategic and financial goals.',
     'footer.company': 'Company',
     'footer.legal': 'Legal',
     'footer.office': 'Office',
@@ -50,9 +49,9 @@ export const ui = {
     '404.back': 'Back to home',
   },
   fr: {
-    'meta.title': 'AiPeak · Conseil en affaires et en finance',
+    'meta.title': 'AiPeak · Conseil en stratégie et en finance à Kigali',
     'meta.description':
-      "AiPeak propose des conseils en affaires et en finance sur mesure, axés sur les opportunités d'investissement et la croissance stratégique des entrepreneurs et des entreprises.",
+      'AiPeak aide les entrepreneurs, les PME et les institutions publiques à croître grâce à une stratégie claire, des finances solides et une exécution rigoureuse.',
     'nav.home': 'Accueil',
     'nav.services': 'Services',
     'nav.about': 'À propos',
@@ -60,12 +59,12 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.close': 'Fermer le menu',
     'nav.language': 'Langue',
-    'cta.book': 'Obtenir une consultation gratuite',
+    'cta.book': 'Réserver un appel gratuit de 30 min',
     'cta.services': 'Découvrir nos services',
     skip: 'Aller au contenu',
     'legal.updated': 'Dernière mise à jour :',
     'footer.tagline':
-      "AiPeak s'engage à guider les entreprises vers leurs objectifs stratégiques et financiers. Nos services de conseil reposent sur l'innovation, l'expertise et un engagement envers la réussite entrepreneuriale.",
+      'AiPeak accompagne les entreprises vers leurs objectifs stratégiques et financiers.',
     'footer.company': 'Entreprise',
     'footer.legal': 'Informations légales',
     'footer.office': 'Bureau',

@@ -3,15 +3,17 @@ title: 'Gestion de projet'
 order: 5
 pillar: finance
 image: ../../../assets/images/services/project-management.webp
-summary: "Le service de gestion de projet d'AiPeak se spécialise dans la direction de projets variés et technologiquement avancés vers le succès."
+summary: "Des projets livrés dans les délais et le budget, du premier plan jusqu'à la livraison."
 features:
-  - title: 'Planification de projet complète'
-    text: "Des plans méticuleusement conçus qui couvrent chaque aspect de votre projet, de la conception à l'achèvement."
-  - title: 'Intégration technologique innovante'
-    text: "Intégration des dernières avancées technologiques pour maintenir vos projets à l'avant-garde de l'innovation."
-  - title: 'Gestion et atténuation des risques'
-    text: 'Identification proactive et gestion des risques potentiels du projet pour garantir une exécution sans incident.'
-benefits: "En choisissant le service de gestion de projet d'AiPeak, vous avez accès à une équipe dédiée à l'exécution sans faille de vos projets. Vous bénéficiez de délais réduits, d'efficacité économique et de résultats de projet améliorés, tout en adoptant les dernières avancées technologiques."
+  - title: 'Planification du projet'
+    text: 'Périmètre, calendrier, budget et responsabilités définis dès le départ.'
+  - title: 'Intégration technologique'
+    text: 'Les bons outils numériques choisis et mis en place pour votre projet.'
+  - title: 'Gestion des risques'
+    text: "Les risques repérés tôt et traités avant qu'ils ne deviennent des problèmes."
+benefits: 'Vous gardez la maîtrise des délais et des coûts, et vos équipes savent exactement quoi faire.'
 ---
 
-Le service de gestion de projet d'AiPeak se spécialise dans la direction de projets variés et technologiquement avancés vers le succès. Nous combinons l'expertise en technologies de pointe avec des méthodologies de gestion éprouvées, garantissant que vos projets non seulement atteignent, mais dépassent leurs objectifs initiaux.
+Une bonne idée ne suffit pas : il faut la livrer. Nous structurons votre projet et le pilotons avec vous jusqu'au bout.
+
+Nouveau produit, déploiement technologique ou projet d'investissement : vous recevez un suivi régulier et transparent.

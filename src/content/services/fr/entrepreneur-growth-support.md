@@ -1,17 +1,19 @@
 ---
-title: 'Soutien à la croissance des entrepreneurs'
+title: 'Accompagnement des entrepreneurs'
 order: 6
 pillar: entrepreneurs
 image: ../../../assets/images/services/entrepreneur-growth-support.webp
-summary: "Le service de soutien à la croissance des entrepreneurs d'AiPeak est dédié à l'autonomisation des entrepreneurs en herbe."
+summary: 'Mentorat, outils et contacts pour les entrepreneurs qui veulent aller plus loin.'
 features:
-  - title: 'Programmes de mentorat personnalisés'
-    text: 'Un accompagnement personnalisé adapté aux besoins et aux aspirations entrepreneuriales individuels.'
-  - title: 'Outils de développement commercial'
-    text: 'Accès à une gamme de ressources visant à favoriser la croissance des entreprises.'
-  - title: 'Opportunités de réseautage'
-    text: "Des liens avec des leaders de l'industrie et des investisseurs potentiels."
-benefits: "Collaborer avec AiPeak pour le soutien à la croissance des entrepreneurs dote les nouveaux leaders d'entreprise des connaissances, des outils et des connexions nécessaires pour concrétiser leurs visions entrepreneuriales."
+  - title: 'Mentorat personnalisé'
+    text: 'Des séances régulières avec un coach qui connaît vos objectifs et vos défis.'
+  - title: 'Outils de développement'
+    text: 'Modèles, méthodes et ressources pour structurer votre croissance.'
+  - title: 'Réseau'
+    text: 'Des mises en relation avec des dirigeants expérimentés et des investisseurs potentiels.'
+benefits: "Vous n'êtes plus seul face à vos décisions : vous avez un coach, une méthode et un réseau."
 ---
 
-Le service de soutien à la croissance des entrepreneurs d'AiPeak est dédié à l'autonomisation des entrepreneurs en herbe. Nous offrons un environnement propice riche en mentorat et en ressources, favorisant la croissance de nouvelles entreprises. Nos experts offrent un accompagnement tout au long du parcours entrepreneurial, garantissant un succès durable.
+Entreprendre peut être solitaire. Nos coachs vous aident à prendre du recul, à mieux décider et à tenir dans la durée.
+
+Nous associons un mentorat individuel à des outils concrets et à des mises en relation avec les bonnes personnes.

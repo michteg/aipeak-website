@@ -3,15 +3,17 @@ title: 'Entrepreneur Growth Support'
 order: 6
 pillar: entrepreneurs
 image: ../../../assets/images/services/entrepreneur-growth-support.webp
-summary: "AiPeak's Entrepreneur Growth Support service is dedicated to empowering budding entrepreneurs."
+summary: 'Mentoring, tools and contacts for entrepreneurs who want to go further.'
 features:
-  - title: 'Customized Mentorship Programs'
-    text: 'Personalized guidance tailored to individual entrepreneurial needs and aspirations.'
-  - title: 'Business Development Tools'
-    text: 'Access to a suite of resources aimed at fostering business growth.'
-  - title: 'Networking Opportunities'
-    text: 'Connections with industry leaders and potential investors.'
-benefits: 'Engaging with AiPeak for Entrepreneur Growth Support equips emerging business leaders with the knowledge, tools, and connections necessary to turn their entrepreneurial visions into reality.'
+  - title: 'Personal mentoring'
+    text: 'Regular sessions with a coach who knows your goals and your challenges.'
+  - title: 'Business development tools'
+    text: 'Templates, methods and resources to structure your growth.'
+  - title: 'Network'
+    text: 'Introductions to experienced business leaders and potential investors.'
+benefits: 'You are no longer alone with your decisions: you have a coach, a method and a network.'
 ---
 
-AiPeak's Entrepreneur Growth Support service is dedicated to empowering budding entrepreneurs. We provide a nurturing environment rich with mentorship and resources, fostering the growth of new businesses. Our experts offer guidance through the entrepreneurial journey, ensuring sustainable success.
+Being an entrepreneur can be lonely. Our coaches help you take a step back, make better decisions and keep going.
+
+We combine one-to-one mentoring with practical tools and introductions to the right people.
