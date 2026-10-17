@@ -14,24 +14,31 @@ const { entry, locale, headingLevel: Heading = 'h3' } = Astro.props;
 const href = pagePath(locale, 'services', serviceSlug(entry));
 ---
 
-<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white transition-shadow hover:shadow-lg">
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white transition-[box-shadow,translate] duration-300 ease-out focus-within:ring-3 focus-within:ring-link-700 hover:-translate-y-1 hover:shadow-lg motion-reduce:hover:translate-y-0">
   <Image
     src={entry.data.image}
     alt=""
     widths={[400, 640, 800]}
     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-    class="aspect-[4/3] w-full object-cover"
+    class="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
   />
   <div class="flex flex-1 flex-col p-5">
     <p class="text-sm font-semibold text-slate-600">{String(entry.data.order).padStart(2, '0')}</p>
     <Heading class="mt-1 text-lg">
       <a
         href={href}
-        class="text-navy-900 no-underline after:absolute after:inset-0 group-hover:underline"
+        class="text-navy-900 no-underline outline-none after:absolute after:inset-0 group-hover:underline"
       >
         {entry.data.title}
       </a>
     </Heading>
     <p class="mt-2 line-clamp-3 text-slate-600">{entry.data.summary}</p>
+    <svg
+      viewBox="0 0 20 20"
+      class="mt-auto size-5 self-end pt-1 text-accent-700 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+      aria-hidden="true"
+    >
+      <path fill="currentColor" d="M11.3 4.3 10 5.6l3.4 3.4H3v2h10.4L10 14.4l1.3 1.3L17 10z" />
+    </svg>
   </div>
 </article>
