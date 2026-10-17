@@ -9,7 +9,7 @@ Elle applique la **loi rwandaise n° 058/2021 du 13 octobre 2021 relative à la 
 
 ## 1. Responsable du traitement
 
-AiPeak, Kigali, Rwanda. Téléphone : [+250 788 250 328](tel:+250788250328). E-mail : **[à compléter]**.
+AiPeak (entreprise individuelle de Michaud TEGERA KAREKEZI, code RDB 121790738), Gahanga, Kicukiro, Kigali, Rwanda. Téléphone : [+250 788 250 328](tel:+250788250328). E-mail : [tegera.michaud@live.fr](mailto:tegera.michaud@live.fr).
 
 ## 2. Données collectées
 

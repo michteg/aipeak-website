@@ -35,7 +35,7 @@ Les images sources ont été réduites à 1 920 px maximum et converties en WebP
 
 ## Reste à fournir
 
-- Forme juridique, numéro RDB/TIN, adresse du siège et e-mail de contact (marqués « à compléter » dans les mentions légales et la politique de confidentialité).
+- Informations légales reprises du certificat RDB du 24/11/2023 (code 121790738). E-mail public : tegera.michaud@live.fr, à remplacer par une adresse @aipeak.io si souhaité.
 - Vérifier qu'AiPeak est enregistrée auprès de la NCSA comme responsable de traitement, et obtenir son autorisation si nécessaire pour le stockage des données hors du Rwanda (hébergement Vercel, Cal.com, Resend). Faire relire les deux textes par un juriste avant la mise en ligne.
 
 ## Vérifications

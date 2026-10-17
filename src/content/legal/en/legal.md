@@ -7,12 +7,12 @@ updated: 2026-10-17
 
 The website www.aipeak.io is published by AiPeak, a business strategy and finance consulting firm.
 
-- Legal form: **[to be completed]**
-- Rwanda Development Board (RDB) registration / TIN: **[to be completed]**
-- Registered office: **[address to be completed]**, Kigali, Rwanda
+- Legal form: sole proprietorship registered as Michaud TEGERA KAREKEZI, trading as AIPEAK
+- Rwanda Development Board (RDB) enterprise code: 121790738, registered on 24 November 2023
+- Head office: Gahanga, Kicukiro, Kigali, Rwanda
 - Phone: [+250 788 250 328](tel:+250788250328)
-- Email: **[to be completed]**
-- Publication director: Michaud TEGERA, CEO
+- Email: [tegera.michaud@live.fr](mailto:tegera.michaud@live.fr)
+- Publication director: Michaud TEGERA KAREKEZI, CEO
 
 ## Hosting
 

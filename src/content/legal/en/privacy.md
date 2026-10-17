@@ -9,7 +9,7 @@ It applies **Rwandan Law No. 058/2021 of 13 October 2021 relating to the protect
 
 ## 1. Data controller
 
-AiPeak, Kigali, Rwanda. Phone: [+250 788 250 328](tel:+250788250328). Email: **[to be completed]**.
+AiPeak (sole proprietorship of Michaud TEGERA KAREKEZI, RDB enterprise code 121790738), Gahanga, Kicukiro, Kigali, Rwanda. Phone: [+250 788 250 328](tel:+250788250328). Email: [tegera.michaud@live.fr](mailto:tegera.michaud@live.fr).
 
 ## 2. Data we collect
 

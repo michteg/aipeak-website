@@ -7,12 +7,12 @@ updated: 2026-10-17
 
 Le site www.aipeak.io est édité par AiPeak, cabinet de conseil en stratégie d'entreprise et en finance.
 
-- Forme juridique : **[à compléter]**
-- Numéro d'immatriculation au Rwanda Development Board (RDB) / TIN : **[à compléter]**
-- Siège : **[adresse à compléter]**, Kigali, Rwanda
+- Forme juridique : entreprise individuelle, enregistrée sous le nom de Michaud TEGERA KAREKEZI, nom commercial AIPEAK
+- Code d'entreprise (RDB) : 121790738, immatriculée le 24 novembre 2023
+- Siège : Gahanga, Kicukiro, Kigali, Rwanda
 - Téléphone : [+250 788 250 328](tel:+250788250328)
-- E-mail : **[à compléter]**
-- Directeur de la publication : Michaud TEGERA, PDG
+- E-mail : [tegera.michaud@live.fr](mailto:tegera.michaud@live.fr)
+- Directeur de la publication : Michaud TEGERA KAREKEZI, PDG
 
 ## Hébergement
 
