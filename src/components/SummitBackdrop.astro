@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import still from '../assets/images/3d/summit-still.webp';
+---
+
+<!--
+  Decorative "reach the summit" scene behind the home hero.
+  Every visitor gets the pre-rendered still; capable desktops swap in the live
+  WebGL scene once the page has loaded, so the 3D never delays the LCP.
+-->
+<div class="summit pointer-events-none absolute inset-0" data-summit aria-hidden="true">
+  <Image
+    src={still}
+    alt=""
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    loading="eager"
+    decoding="async"
+    class="summit-still absolute inset-x-0 bottom-0 h-[45%] w-full object-cover object-[70%_100%] sm:h-[60%] md:h-full"
+  />
+  <canvas class="summit-canvas absolute inset-0 size-full"></canvas>
+</div>
+
+<style>
+  .summit-canvas {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  [data-summit][data-live] .summit-canvas {
+    opacity: 1;
+  }
+  [data-summit][data-live] .summit-still {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-summit]');
+  const canvas = box?.querySelector('canvas');
+  const nav = navigator as Navigator & {
+    connection?: { saveData?: boolean };
+    deviceMemory?: number;
+  };
+  // Live 3D only on screens wide enough to show it and devices that can afford it.
+  const capable =
+    matchMedia('(min-width: 768px)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !nav.connection?.saveData &&
+    (nav.hardwareConcurrency ?? 4) >= 4 &&
+    (nav.deviceMemory ?? 4) >= 4;
+
+  if (box && canvas && capable) {
+    const start = () =>
+      import('../scripts/summit-scene')
+        .then(({ mountSummit }) => {
+          mountSummit(canvas);
+          box.dataset.live = '';
+        })
+        .catch(() => {
+          // No WebGL: the still image stays in place.
+        });
+    const idle = () =>
+      'requestIdleCallback' in window
+        ? requestIdleCallback(start, { timeout: 2000 })
+        : setTimeout(start, 300);
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+  }
+</script>
