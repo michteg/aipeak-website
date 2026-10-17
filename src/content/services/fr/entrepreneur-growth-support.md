@@ -1,5 +1,5 @@
 ---
-title: 'Soutien à la croissance des entrepreneurs'
+title: 'Accompagnement des entrepreneurs'
 order: 6
 pillar: entrepreneurs
 image: ../../../assets/images/services/entrepreneur-growth-support.webp

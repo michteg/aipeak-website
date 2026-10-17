@@ -1,5 +1,5 @@
 ---
-title: 'Stratégie commerciale mondiale'
+title: 'Stratégie internationale'
 order: 8
 pillar: strategy
 image: ../../../assets/images/services/global-business-strategy.webp

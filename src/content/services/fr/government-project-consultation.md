@@ -1,5 +1,5 @@
 ---
-title: 'Consultation sur les projets gouvernementaux'
+title: 'Conseil aux projets publics'
 order: 7
 pillar: entrepreneurs
 image: ../../../assets/images/services/government-project-consultation.webp

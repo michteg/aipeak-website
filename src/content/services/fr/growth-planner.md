@@ -1,5 +1,5 @@
 ---
-title: 'Planificateur de croissance'
+title: 'Planification de la croissance'
 order: 4
 pillar: strategy
 image: ../../../assets/images/services/growth-planner.webp

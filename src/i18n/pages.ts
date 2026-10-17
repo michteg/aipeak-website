@@ -4,9 +4,9 @@ import type { Locale } from './ui';
 export const copy = {
   en: {
     hero: {
-      eyebrow: 'Strategy and finance consulting · Kigali',
-      title: 'Anyone, anywhere, can build a business.',
-      lead: 'AiPeak helps founders and leaders turn an idea or a growing company into a sound, profitable business, from the first plan to the next market.',
+      eyebrow: 'Business & financial consulting · Kigali',
+      title: 'Reach your next peak with a clear plan.',
+      lead: 'Strategy, finance and execution support for entrepreneurs, growing companies and public projects across Africa.',
     },
     benefits: [
       'Clear strategic roadmap',
@@ -124,8 +124,8 @@ export const copy = {
   fr: {
     hero: {
       eyebrow: 'Conseil en stratégie et en finance · Kigali',
-      title: 'N’importe qui, n’importe où, peut bâtir une entreprise.',
-      lead: 'AiPeak aide les fondateurs et les dirigeants à transformer une idée ou une entreprise en croissance en une activité solide et rentable, du premier plan jusqu’au prochain marché.',
+      title: 'Atteignez votre prochain sommet avec un plan clair.',
+      lead: 'Stratégie, finance et accompagnement à l’exécution pour les entrepreneurs, les entreprises en croissance et les projets publics en Afrique.',
     },
     benefits: [
       'Feuille de route claire',
