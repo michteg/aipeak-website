@@ -3,17 +3,19 @@ title: 'Gestion financière'
 order: 2
 pillar: finance
 image: ../../../assets/images/services/finance-management.webp
-summary: "Approfondissez vos connaissances en matière de gestion financière avec le service de gestion financière d'AiPeak, où la précision rencontre la prévoyance."
+summary: 'Des finances saines : comprendre vos chiffres, maîtriser vos coûts et financer votre croissance.'
 features:
-  - title: 'Diagnostics financiers avancés'
-    text: "Une évaluation diligente des pratiques financières pour dévoiler des opportunités cachées d'économies de coûts et de maximisation des revenus."
-  - title: 'Stratégies financières sur mesure'
-    text: 'Des plans financiers sur mesure qui résonnent avec la vision à long terme de votre entreprise et la trajectoire du marché.'
-  - title: 'Feuilles de route de mise en œuvre dynamiques'
-    text: 'Déploiement de stratégies agile et réactif, garantissant que vos opérations financières sont à la fois solides et adaptatives.'
-  - title: 'Soutien durable'
-    text: "Notre engagement envers votre parcours financier est inébranlable, car nous offrons des conseils continus et une recalibration de la stratégie en réponse à l'évolution des paysages commerciaux."
-benefits: "Travailler avec le service de gestion financière d'AiPeak se traduit par un investissement dans l'avenir de votre entreprise, assurant un héritage d'acuité financière et de croissance stratégique. Adoptez le pouvoir transformateur d'une planification financière avisée et d'une gestion éclairée avec AiPeak."
+  - title: 'Diagnostic financier'
+    text: 'Nous examinons vos comptes, vos marges et votre trésorerie pour trouver des économies et de nouveaux revenus.'
+  - title: 'Plan financier'
+    text: 'Budget, prévisions et besoins de financement alignés sur vos objectifs.'
+  - title: 'Pilotage de la trésorerie'
+    text: 'Des tableaux de bord simples et des routines pour garder vos finances sous contrôle chaque mois.'
+  - title: 'Accès au financement'
+    text: 'Nous préparons votre dossier pour les banques, les investisseurs ou les programmes publics.'
+benefits: "Vous savez à tout moment d'où vient votre argent et où il va, et vous abordez les financeurs avec un dossier solide."
 ---
 
-Approfondissez vos connaissances en matière de gestion financière avec le service de gestion financière d'AiPeak, où la précision rencontre la prévoyance. Nos experts financiers s'associent à vous pour construire un cadre financier qui non seulement résiste à l'épreuve du temps, mais vous propulse également vers l'excellence financière et le leadership sur le marché.
+Les problèmes de trésorerie coulent plus de jeunes entreprises que le manque de clients. Nous vous aidons à lire vos chiffres et à les faire travailler pour vous.
+
+Du premier budget à une levée de fonds, nous vous donnons les outils et l'accompagnement pour décider en confiance.

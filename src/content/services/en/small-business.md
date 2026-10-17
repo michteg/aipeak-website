@@ -3,15 +3,17 @@ title: 'Small Business'
 order: 3
 pillar: entrepreneurs
 image: ../../../assets/images/services/small-business.webp
-summary: "AiPeak's Small Business service tailors strategic growth planning for emerging enterprises."
+summary: 'Practical support for small businesses that want to sell more and work better.'
 features:
-  - title: 'Targeted Business Analysis'
-    text: 'Focused evaluation of your business model to maximize efficiency and market impact.'
-  - title: 'Strategic Market Integration'
-    text: 'Strategies that place your business at the heart of market opportunities.'
-  - title: 'Growth Enablement'
-    text: 'Empowering small businesses with tools for sustainable expansion and scalability.'
-benefits: "With AiPeak's Small Business service, leverage the agility and innovation of your smaller scale to make a significant market impact. Unlock the potential of your business with strategies that are as dynamic and ambitious as your goals."
+  - title: 'Quick business review'
+    text: 'A focused look at your model to remove what slows you down.'
+  - title: 'Finding your customers'
+    text: 'Clear positioning and the right channels to reach the clients who need you.'
+  - title: 'Tools to grow'
+    text: 'Simple processes, pricing and follow-up that let you grow without losing control.'
+benefits: 'You get the advice of a consulting firm at a scale and price that fit a small business.'
 ---
 
-AiPeak's Small Business service tailors strategic growth planning for emerging enterprises. We align with your business's unique rhythm, understanding the challenges and potential of small-scale operations. Our experts specialize in equipping your venture with customized financial wisdom and market insights, nurturing your path to industry prominence.
+Small businesses rarely have time for long studies. We go straight to what matters: your offer, your customers and your margins.
+
+Together we set a few clear priorities and put them in place step by step.

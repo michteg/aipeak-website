@@ -3,19 +3,19 @@ title: "Stratégie d'entreprise"
 order: 1
 pillar: strategy
 image: ../../../assets/images/services/business-strategy.webp
-summary: "Le service de stratégie d'entreprise d'AiPeak est la pierre angulaire de la réalisation d'une entreprise à l'épreuve du futur."
+summary: "Savoir où en est votre entreprise, décider où elle doit aller et disposer d'un plan pour y arriver."
 features:
-  - title: "Analyse d'entreprise"
-    text: 'Évaluation rigoureuse de votre entreprise pour discerner et renforcer votre avantage concurrentiel.'
-  - title: 'Développement de stratégies personnalisées'
-    text: 'Création de stratégies sur mesure qui résonnent avec la vision de votre entreprise et les demandes du marché.'
-  - title: 'Feuille de route de mise en œuvre'
-    text: "Guidance pas à pas pour assurer l'exécution sans accroc des stratégies."
-  - title: 'Soutien continu'
-    text: 'Engagement dans un partenariat à long terme, fournissant une optimisation continue de la stratégie à mesure que votre environnement commercial évolue.'
-benefits: "Choisir le service de stratégie d'entreprise d'AiPeak signifie opter pour un partenaire engagé dans votre croissance durable et votre résilience sur le marché. Nous vous dotons d'informations qui favorisent la prise de décisions éclairées et l'agilité stratégique. Avec AiPeak, ne dessinez pas simplement un plan de croissance, créez une feuille de route vers le leadership dans votre secteur."
+  - title: "Diagnostic de l'entreprise"
+    text: 'Nous analysons votre modèle, votre marché et vos concurrents pour identifier vos vrais avantages.'
+  - title: 'Stratégie sur mesure'
+    text: 'Des choix adaptés à votre vision, à vos moyens et aux exigences de votre marché.'
+  - title: 'Feuille de route'
+    text: 'Des étapes claires, des responsables et des échéances, pour que la stratégie se traduise en actions.'
+  - title: 'Suivi dans la durée'
+    text: 'Nous ajustons le plan avec vous à mesure que votre marché et votre entreprise évoluent.'
+benefits: 'Vous ne subissez plus, vous pilotez : vos décisions reposent sur des faits, vos priorités sont claires et votre équipe sait où elle va.'
 ---
 
-Le service de stratégie d'entreprise d'AiPeak est la pierre angulaire de la réalisation d'une entreprise à l'épreuve du futur. Nous plongeons profondément dans la structure de votre entreprise, tissant une compréhension globale de votre position sur le marché, de l'environnement concurrentiel et des ambitions corporatives uniques.
+Beaucoup d'entreprises grandissent sans cap précis. Nous commençons par comprendre la vôtre en profondeur : sa place sur le marché, ses concurrents et ses ambitions.
 
-Notre équipe de stratèges chevronnés se targue de créer des solutions sur mesure qui transcendent la planification conventionnelle. Nous ne nous contentons pas d'identifier le cœur de vos défis commerciaux, mais célébrons également votre potentiel, en élaborant des voies qui hissent vos opérations vers de nouveaux sommets de succès.
+Nous construisons ensuite une stratégie réellement applicable, et nous restons à vos côtés pendant sa mise en œuvre.

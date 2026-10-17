@@ -3,19 +3,19 @@ title: 'Business Strategy'
 order: 1
 pillar: strategy
 image: ../../../assets/images/services/business-strategy.webp
-summary: "AiPeak's Business Strategy service is your cornerstone for achieving a future-proof enterprise."
+summary: 'Know where your company stands, decide where it should go and get a plan to get there.'
 features:
-  - title: 'Business Analysis'
-    text: 'Rigorous evaluation of your business to discern and enhance your competitive edge.'
-  - title: 'Customized Strategy Development'
-    text: "Creation of bespoke strategies that resonate with your company's vision and market demands."
-  - title: 'Implementation Roadmap'
-    text: 'Step-by-step guidance to ensure seamless execution of strategies.'
-  - title: 'Ongoing Support'
-    text: 'Commitment to long-term partnership, providing continuous strategy optimization as your business landscape evolves.'
-benefits: "Choosing AiPeak's Business Strategy service means selecting a partner committed to your enduring growth and resilience in the market. We empower you with insights that foster informed decision-making and strategic agility. With AiPeak, chart not just a plan for growth, but a blueprint for leadership in your industry."
+  - title: 'Business diagnosis'
+    text: 'We analyse your model, your market and your competitors to find your real advantages.'
+  - title: 'Tailored strategy'
+    text: 'Choices that fit your vision, your resources and the demands of your market.'
+  - title: 'Implementation roadmap'
+    text: 'Clear steps, owners and deadlines, so the strategy turns into action.'
+  - title: 'Ongoing support'
+    text: 'We adjust the plan with you as your market and your company change.'
+benefits: 'You stop reacting and start steering: decisions are based on facts, priorities are clear and your team knows where it is going.'
 ---
 
-AiPeak's Business Strategy service is your cornerstone for achieving a future-proof enterprise. We delve deep into the fabric of your business, weaving together a comprehensive understanding of your market position, competitive environment, and unique corporate ambitions.
+Many companies grow without a clear direction. We start by understanding yours in depth: your position in the market, your competitors and your ambitions.
 
-Our team of seasoned strategists prides itself on crafting bespoke solutions that transcend conventional planning. We not only pinpoint the heart of your business challenges but also celebrate your potential, crafting pathways that elevate your operations to new heights of success.
+Then we build a strategy you can actually carry out, and we stay with you while you do.

@@ -3,17 +3,19 @@ title: 'Finance Management'
 order: 2
 pillar: finance
 image: ../../../assets/images/services/finance-management.webp
-summary: "Delve deeper into financial mastery with AiPeak's Finance Management service, where precision meets foresight."
+summary: 'Healthy finances: understand your figures, control your costs and fund your growth.'
 features:
-  - title: 'Advanced Financial Diagnostics'
-    text: 'A diligent evaluation of financial practices to unveil hidden opportunities for cost-saving and revenue maximization.'
-  - title: 'Bespoke Financial Strategies'
-    text: "Custom-crafted financial plans that resonate with your company's long-term vision and market trajectory."
-  - title: 'Dynamic Implementation Roadmaps'
-    text: 'Agile and responsive strategy deployment, ensuring your financial operations are both resilient and adaptive.'
-  - title: 'Enduring Support'
-    text: 'Our commitment to your financial journey is unwavering, as we provide ongoing advisory and strategy recalibration in response to evolving business landscapes.'
-benefits: "Engaging with AiPeak's Finance Management service translates into an investment in your company's future, securing a legacy of financial acumen and strategic growth. Embrace the transformative power of astute financial planning and stewardship with AiPeak."
+  - title: 'Financial diagnosis'
+    text: 'We review your accounts, margins and cash flow to find savings and new revenue.'
+  - title: 'Financial plan'
+    text: 'Budget, forecasts and financing needs aligned with your goals.'
+  - title: 'Cash and cost control'
+    text: 'Simple dashboards and habits to keep your finances on track every month.'
+  - title: 'Access to financing'
+    text: 'We prepare your file for banks, investors or public programmes.'
+benefits: 'You know at any time where your money comes from and where it goes, and you approach financiers with a solid file.'
 ---
 
-Delve deeper into financial mastery with AiPeak's Finance Management service, where precision meets foresight. Our financial experts partner with you to construct a financial framework that not only withstands the test of time but also propels you toward fiscal excellence and market leadership.
+Cash flow problems sink more young companies than a lack of clients. We help you read your figures and make them work for you.
+
+From the first budget to a funding round, we give you the tools and the support to decide with confidence.

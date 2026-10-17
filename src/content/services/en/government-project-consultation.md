@@ -3,15 +3,17 @@ title: 'Government Project Consultation'
 order: 7
 pillar: entrepreneurs
 image: ../../../assets/images/services/government-project-consultation.webp
-summary: "AiPeak's Government Project Consultation service offers expertise in public sector projects with a unique focus on implementing digital public goods."
+summary: 'Support for public sector projects, with a focus on digital public goods.'
 features:
-  - title: 'Implementation of Digital Public Goods'
-    text: 'Specialized in bringing digital innovation to public sector projects.'
-  - title: 'Customized Government Strategies'
-    text: 'Tailored consulting to align with public sector objectives and regulations.'
-  - title: 'Effective Project Management'
-    text: 'Skilled in overseeing government projects from conception to completion.'
-benefits: 'Choosing AiPeak for Government Project Consultation means investing in advanced, impactful public sector projects, ensuring they are delivered with the highest efficiency and relevance.'
+  - title: 'Digital public goods'
+    text: 'Design and rollout of open digital solutions for public services.'
+  - title: 'Public sector strategy'
+    text: 'Advice aligned with public policy goals, rules and procurement.'
+  - title: 'Project delivery'
+    text: 'Oversight of public projects from design to completion.'
+benefits: 'Your public projects are delivered efficiently, with lasting impact for the people they serve.'
 ---
 
-AiPeak's Government Project Consultation service offers expertise in public sector projects with a unique focus on implementing digital public goods. We blend modern digital solutions with government needs, ensuring impactful and efficient project outcomes.
+Public projects have their own constraints: rules, many stakeholders and a duty of results. We know them.
+
+We help institutions and their partners design and deliver projects, especially digital public goods that serve citizens over time.

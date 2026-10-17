@@ -3,15 +3,17 @@ title: 'Project Management'
 order: 5
 pillar: finance
 image: ../../../assets/images/services/project-management.webp
-summary: "AiPeak's Project Management service specializes in steering diverse and technologically driven projects to success."
+summary: 'Projects delivered on time and on budget, from the first plan to the final handover.'
 features:
-  - title: 'Comprehensive Project Planning'
-    text: 'Meticulously crafted plans that cover every aspect of your project, from inception to completion.'
-  - title: 'Innovative Tech Integration'
-    text: 'Integration of the latest technological advancements to keep your projects at the forefront of innovation.'
-  - title: 'Risk Management and Mitigation'
-    text: 'Proactive identification and management of potential project risks to ensure smooth execution.'
-benefits: "By choosing AiPeak's Project Management service, you gain access to a team dedicated to the flawless execution of your projects. Experience reduced timelines, cost efficiency, and enhanced project outcomes, all while embracing the latest in technological advancements."
+  - title: 'Project planning'
+    text: 'Scope, schedule, budget and responsibilities defined from the start.'
+  - title: 'Technology integration'
+    text: 'The right digital tools chosen and put in place for your project.'
+  - title: 'Risk management'
+    text: 'Risks identified early and handled before they turn into problems.'
+benefits: 'You keep control of deadlines and costs, and your teams know exactly what to do.'
 ---
 
-AiPeak's Project Management service specializes in steering diverse and technologically driven projects to success. We blend expertise in cutting-edge tech with proven management methodologies, ensuring your projects not only meet but exceed their intended goals.
+A good idea is not enough: it has to be delivered. We structure your project and steer it with you until it is done.
+
+Whether it is a new product, a technology rollout or an investment project, you get regular, honest reporting.

@@ -3,15 +3,17 @@ title: 'Petites entreprises'
 order: 3
 pillar: entrepreneurs
 image: ../../../assets/images/services/small-business.webp
-summary: "Le service aux petites entreprises d'AiPeak adapte la planification stratégique de croissance pour les entreprises émergentes."
+summary: 'Un accompagnement concret pour les petites entreprises qui veulent vendre plus et mieux travailler.'
 features:
-  - title: 'Analyses commerciales ciblées'
-    text: "Évaluation ciblée de votre modèle d'entreprise pour maximiser l'efficacité et l'impact sur le marché."
-  - title: 'Intégration stratégique au marché'
-    text: 'Stratégies qui placent votre entreprise au cœur des opportunités de marché.'
-  - title: 'Facilitation de la croissance'
-    text: 'Autonomiser les petites entreprises avec des outils pour une expansion durable et une scalabilité.'
-benefits: "Avec le service aux petites entreprises d'AiPeak, exploitez l'agilité et l'innovation de votre petite échelle pour avoir un impact significatif sur le marché. Libérez le potentiel de votre entreprise avec des stratégies aussi dynamiques et ambitieuses que vos objectifs."
+  - title: "Bilan rapide de l'activité"
+    text: 'Un regard ciblé sur votre modèle pour lever ce qui vous freine.'
+  - title: 'Trouver vos clients'
+    text: 'Un positionnement clair et les bons canaux pour toucher les clients qui ont besoin de vous.'
+  - title: 'Des outils pour grandir'
+    text: 'Des processus, des prix et un suivi simples pour grandir sans perdre le contrôle.'
+benefits: "Vous bénéficiez des conseils d'un cabinet, à une échelle et à un prix adaptés à une petite entreprise."
 ---
 
-Le service aux petites entreprises d'AiPeak adapte la planification stratégique de croissance pour les entreprises émergentes. Nous nous alignons sur le rythme unique de votre entreprise, comprenant les défis et le potentiel des opérations à petite échelle. Nos experts se spécialisent dans l'équipement de votre entreprise avec une sagesse financière personnalisée et des connaissances du marché, nourrissant votre chemin vers la reconnaissance industrielle.
+Les petites entreprises ont rarement le temps pour de longues études. Nous allons droit à l'essentiel : votre offre, vos clients et vos marges.
+
+Ensemble, nous fixons quelques priorités claires et nous les mettons en place pas à pas.
