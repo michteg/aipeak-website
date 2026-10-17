@@ -1,17 +1,16 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Placeholder from '../../components/Placeholder.astro';
+import AboutPage from '../../components/AboutPage.astro';
+import ContactPage from '../../components/ContactPage.astro';
 import { locales, pageSlugs, type Locale, type PageId } from '../../i18n/ui';
 import { alternatesFor, useTranslations } from '../../i18n/utils';
 
 export function getStaticPaths() {
-  // Top-level pages that only hold placeholder content until phase 3.
-  const placeholderPages: PageId[] = ['about', 'contact', 'legal', 'privacy', 'terms'];
+  const pages: PageId[] = ['about', 'contact', 'legal', 'privacy', 'terms'];
   return locales.flatMap((locale) =>
-    placeholderPages.map((id) => ({
-      params: { locale, page: pageSlugs[id][locale] },
-      props: { id },
-    })),
+    pages.map((id) => ({ params: { locale, page: pageSlugs[id][locale] }, props: { id } })),
   );
 }
 
@@ -19,8 +18,20 @@ const locale = Astro.params.locale as Locale;
 const { id } = Astro.props;
 const t = useTranslations(locale);
 const title = t(`page.${id as Exclude<PageId, 'home' | 'services'>}`);
+const terms = id === 'terms' ? await getEntry('legal', `${locale}/terms`) : undefined;
+const Terms = terms ? (await render(terms)).Content : undefined;
 ---
 
 <BaseLayout locale={locale} title={title} alternates={alternatesFor(id)}>
-  <Placeholder locale={locale} title={title} />
+  {id === 'about' && <AboutPage locale={locale} />}
+  {id === 'contact' && <ContactPage locale={locale} />}
+  {Terms && (
+    <article class="container-site max-w-3xl py-16 md:py-24">
+      <h1 class="text-4xl md:text-5xl">{terms!.data.title}</h1>
+      <div class="legal mt-10">
+        <Terms />
+      </div>
+    </article>
+  )}
+  {(id === 'legal' || id === 'privacy') && <Placeholder locale={locale} title={title} />}
 </BaseLayout>

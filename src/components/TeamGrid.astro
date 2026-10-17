@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/ui';
+import { team } from '../data/team';
+
+interface Props {
+  locale: Locale;
+  title: string;
+}
+const { locale, title } = Astro.props;
+---
+
+<section class="container-site py-20" aria-labelledby="team-title">
+  <h2 id="team-title" class="text-3xl md:text-4xl">
+    {title}
+  </h2>
+  <ul class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
+    {team.map((m) => (
+      <li>
+        <Image
+          src={m.photo}
+          alt={m.name}
+          widths={[300, 400]}
+          sizes="(min-width: 1024px) 25vw, 50vw"
+          class="aspect-square w-full rounded-2xl bg-surface object-cover"
+        />
+        <p class="mt-3 font-display font-semibold text-navy-900">{m.name}</p>
+        {m.role && <p class="text-slate-600">{m.role[locale]}</p>}
+      </li>
+    ))}
+  </ul>
+</section>

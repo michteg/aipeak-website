@@ -12,6 +12,7 @@
   --color-accent-800: #9a3315;
   --color-accent-500: #f65d36; /* decorative only, never behind text */
   --color-link-700: #0b6fa8; /* links, 5.5:1 */
+  --color-brand-600: #0f80c7; /* logo blue, from the official logo */
   --color-surface: #f7f7f7;
   --color-ink: #0f1c20;
 
@@ -71,4 +72,13 @@
 
 @utility btn-secondary {
   @apply btn border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white;
+}
+
+@layer components {
+  .legal h2 {
+    @apply mt-10 text-2xl;
+  }
+  .legal p {
+    @apply mt-4 text-lg;
+  }
 }
