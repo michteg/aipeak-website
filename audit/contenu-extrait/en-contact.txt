@@ -1,0 +1,34 @@
+===== homecontact.html
+META {'lang': 'en-US', 'viewport': 'width=device-width', 'generator': 'Framer d0e15c0', 'description': 'AiPeak offers tailored business and financial consulting, focusing on investment opportunities and strategic growth for entrepreneurs and enterprises.', 'og:title': 'AiPeak - Business Consultation', 'og:image': 'https://framerusercontent.com/images/UpuM8WIv89bLLewlR3XKHO9iPJ0.png', 'twitter:card': 'summary_large_image'}
+TITLE AiPeak - Business Consultation
+TEXT: AiPeak - Business Consultation
+Home
+Service
+About
+Contact
+Select Language
+English
+French
+Get Started Now
+We’d love to talk about how we can work together
+Reach out to AiPeak for a collaboration that transforms your business with strategic innovation and expert insights.
+Your Name
+Your Email
+Company
+Message
+Send Message
+Our offices
+Kigali-Rwanda
+High performance team coaching you should join us
+AiPeak is dedicated to guiding businesses towards achieving their strategic and financial goals. Our advisory services are built on a foundation of innovation, expert insights, and a commitment to fostering entrepreneurial success.
+Career
+© 2023 All Rights Reserved by AiPeak
+Solutions
+Freelancer
+Data Analytics
+Small Business
+Resource
+Customers
+Strategic Finance
+CGV
+Follow us
