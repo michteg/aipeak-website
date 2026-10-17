@@ -5,11 +5,11 @@ import ServiceCard from '../../components/ServiceCard.astro';
 import Stats from '../../components/Stats.astro';
 import TeamGrid from '../../components/TeamGrid.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import SummitBackdrop from '../../components/SummitBackdrop.astro';
 import { locales, type Locale } from '../../i18n/ui';
 import { alternatesFor, pagePath, useTranslations } from '../../i18n/utils';
 import { pageCopy } from '../../i18n/pages';
 import { getServices } from '../../data/services';
-import hero from '../../assets/images/photos/hero-consultation.webp';
 import methode from '../../assets/images/photos/methode.webp';
 import michaud from '../../assets/images/team/michaud-tegera.webp';
 
@@ -24,10 +24,10 @@ const services = await getServices(locale);
 ---
 
 <BaseLayout locale={locale} alternates={alternatesFor('home')}>
-  <section class="relative overflow-hidden bg-navy-900 text-white">
-    <!-- Phase 4: the 3D summit scene mounts here as a deferred island. -->
-    <div class="container-site grid items-center gap-10 py-16 md:py-24 lg:grid-cols-2">
-      <div>
+  <section class="relative isolate overflow-hidden bg-navy-900 text-white">
+    <SummitBackdrop />
+    <div class="container-site relative pt-16 pb-56 sm:pb-64 md:pt-24 lg:pb-72">
+      <div class="max-w-2xl">
         <p class="font-semibold text-white/80">{c.hero.eyebrow}</p>
         <h1 class="mt-4 text-(length:--text-display) leading-(--text-display--line-height) text-white">
           {c.hero.title}
@@ -39,21 +39,12 @@ const services = await getServices(locale);
           </a>
           <a
             href={pagePath(locale, 'services')}
-            class="btn border border-white/70 text-white hover:bg-white hover:text-navy-900"
+            class="btn border border-white/70 bg-navy-900/60 text-white hover:bg-white hover:text-navy-900"
           >
             {t('cta.services')}
           </a>
         </div>
       </div>
-      <Image
-        src={hero}
-        alt=""
-        widths={[480, 720, 960, 1280]}
-        sizes="(min-width: 1024px) 45vw, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="aspect-[16/10] w-full rounded-3xl object-cover"
-      />
     </div>
   </section>
 
