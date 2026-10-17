@@ -6,4 +6,5 @@ export const templatePages = [
   '/fr/services/business-strategy/',
   '/fr/a-propos/',
   '/en/contact/',
+  '/fr/confidentialite/',
 ];

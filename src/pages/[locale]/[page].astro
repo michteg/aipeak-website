@@ -1,7 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Placeholder from '../../components/Placeholder.astro';
 import AboutPage from '../../components/AboutPage.astro';
 import ContactPage from '../../components/ContactPage.astro';
 import { locales, pageSlugs, type Locale, type PageId } from '../../i18n/ui';
@@ -18,20 +17,26 @@ const locale = Astro.params.locale as Locale;
 const { id } = Astro.props;
 const t = useTranslations(locale);
 const title = t(`page.${id as Exclude<PageId, 'home' | 'services'>}`);
-const terms = id === 'terms' ? await getEntry('legal', `${locale}/terms`) : undefined;
-const Terms = terms ? (await render(terms)).Content : undefined;
+const legalPages: PageId[] = ['legal', 'privacy', 'terms'];
+const doc = legalPages.includes(id) ? await getEntry('legal', `${locale}/${id}`) : undefined;
+const Doc = doc ? (await render(doc)).Content : undefined;
+const updated = doc?.data.updated.toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-GB', {
+  dateStyle: 'long',
+});
 ---
 
 <BaseLayout locale={locale} title={title} alternates={alternatesFor(id)}>
   {id === 'about' && <AboutPage locale={locale} />}
   {id === 'contact' && <ContactPage locale={locale} />}
-  {Terms && (
+  {Doc && (
     <article class="container-site max-w-3xl py-16 md:py-24">
-      <h1 class="text-4xl md:text-5xl">{terms!.data.title}</h1>
+      <h1 class="text-4xl md:text-5xl">{doc!.data.title}</h1>
+      <p class="mt-4 text-slate-600">
+        {t('legal.updated')} {updated}
+      </p>
       <div class="legal mt-10">
-        <Terms />
+        <Doc />
       </div>
     </article>
   )}
-  {(id === 'legal' || id === 'privacy') && <Placeholder locale={locale} title={title} />}
 </BaseLayout>

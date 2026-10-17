@@ -7,11 +7,11 @@ import sibel from '../assets/images/team/sibel-stephane.webp';
 
 export interface Member {
   name: string;
-  role?: Record<Locale, string>;
+  role: Record<Locale, string>;
   photo: ImageMetadata;
 }
 
-// Roles as published on the former site. Sibel STEPHANE had no role there.
+// Roles as published on the former site; Sibel STEPHANE's role confirmed by Michaud.
 export const team: Member[] = [
   { name: 'Michaud TEGERA', role: { en: 'CEO & Coach', fr: 'PDG et coach' }, photo: michaud },
   { name: 'Jean KAYIRE', role: { en: 'Business coach', fr: 'Coach en affaires' }, photo: jean },
@@ -20,5 +20,9 @@ export const team: Member[] = [
     role: { en: 'Certified life coach', fr: 'Coach de vie certifié' },
     photo: sebastien,
   },
-  { name: 'Sibel STEPHANE', photo: sibel },
+  {
+    name: 'Sibel STEPHANE',
+    role: { en: 'Certified life coach', fr: 'Coach de vie certifiée' },
+    photo: sibel,
+  },
 ];

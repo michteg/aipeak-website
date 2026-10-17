@@ -24,19 +24,24 @@ Les images sources ont été réduites à 1 920 px maximum et converties en WebP
 - Majuscules harmonisées sur les titres français (« Stratégie commerciale mondiale »).
 - Numéro de téléphone : le lien d'appel utilise désormais +250 788 250 328 (l'ancien lien pointait vers le numéro du modèle).
 
-## Points à confirmer par Michaud
+## Décisions de Michaud (17/10/2026)
 
-1. **Photos de Jean KAYIRE, Sébastien CLAIR et Sibel STEPHANE** : ce sont des portraits studio sur fond coloré qui ressemblent à des photos du modèle Framer. À remplacer par de vraies photos si c'est le cas.
-2. **Rôle de Sibel STEPHANE** : absent de l'ancien site, laissé vide.
-3. **Chiffres clés** (138+ projets, 33+ clients, 98 %) : repris tels quels, à confirmer.
-4. **« Adhésion à vie »** et **« 100 % sécurisé »** : repris de l'ancien site ; à garder seulement si ces engagements sont réels.
-5. **Formulaire de contact et réservation en ligne** : pas encore actifs (phase 5). La page Contact propose l'appel téléphonique en attendant.
-6. **Mentions légales et politique de confidentialité** : aucun contenu sur l'ancien site, pages encore « en construction ».
+1. **Photos de Jean KAYIRE, Sébastien CLAIR et Sibel STEPHANE** : conservées. Nous ne générons pas de faux portraits de personnes réelles ; à remplacer dès que de vraies photos sont disponibles.
+2. **Rôle de Sibel STEPHANE** : Certified life coach / coach de vie certifiée.
+3. **Chiffres clés** (138+ projets, 33+ clients, 98 %) : confirmés.
+4. **« Adhésion à vie »** et **« 100 % sécurisé »** : confirmés, conservés.
+5. **Formulaire de contact et réservation en ligne** : phase 5. La page Contact propose l'appel téléphonique en attendant.
+6. **Mentions légales et politique de confidentialité** : rédigées en EN et FR (`src/content/legal/*/legal.md` et `privacy.md`), sur la base de la loi rwandaise n° 058/2021 sur la protection des données personnelles et des principes du RGPD.
+
+## Reste à fournir
+
+- Forme juridique, numéro RDB/TIN, adresse du siège et e-mail de contact (marqués « à compléter » dans les mentions légales et la politique de confidentialité).
+- Vérifier qu'AiPeak est enregistrée auprès de la NCSA comme responsable de traitement, et obtenir son autorisation si nécessaire pour le stockage des données hors du Rwanda (hébergement Vercel, Cal.com, Resend). Faire relire les deux textes par un juriste avant la mise en ligne.
 
 ## Vérifications
 
 - `astro check`, ESLint et Prettier : OK.
-- Playwright : 29 tests réussis, 0 violation d'accessibilité axe (WCAG 2.2 AA).
+- Playwright : 33 tests réussis, 0 violation d'accessibilité axe (WCAG 2.2 AA).
 - Lighthouse (mobile simulé) : 99 à 100 en performance, 100 en accessibilité, bonnes pratiques et SEO ; LCP 0,9 à 1,7 s ; 122 à 145 Kio par page.
 
 Captures : `docs/captures/phase-1-*.png`.

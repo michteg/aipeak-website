@@ -32,9 +32,7 @@ export const ui = {
     'cta.book': 'Get a free consultation',
     'cta.services': 'Explore our services',
     skip: 'Skip to content',
-    'placeholder.title': 'Page under construction',
-    'placeholder.body':
-      'This page is part of the AiPeak website redesign and will be available soon.',
+    'legal.updated': 'Last updated:',
     'footer.tagline':
       'AiPeak is dedicated to guiding businesses towards achieving their strategic and financial goals. Our advisory services are built on innovation, expert insights and a commitment to entrepreneurial success.',
     'footer.company': 'Company',
@@ -65,9 +63,7 @@ export const ui = {
     'cta.book': 'Obtenir une consultation gratuite',
     'cta.services': 'Découvrir nos services',
     skip: 'Aller au contenu',
-    'placeholder.title': 'Page en construction',
-    'placeholder.body':
-      'Cette page fait partie de la refonte du site AiPeak et sera bientôt disponible.',
+    'legal.updated': 'Dernière mise à jour :',
     'footer.tagline':
       "AiPeak s'engage à guider les entreprises vers leurs objectifs stratégiques et financiers. Nos services de conseil reposent sur l'innovation, l'expertise et un engagement envers la réussite entrepreneuriale.",
     'footer.company': 'Entreprise',
