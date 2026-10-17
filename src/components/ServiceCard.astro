@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/utils';
+import { serviceSlug } from '../data/services';
+
+interface Props {
+  entry: CollectionEntry<'services'>;
+  locale: Locale;
+  headingLevel?: 'h2' | 'h3';
+}
+const { entry, locale, headingLevel: Heading = 'h3' } = Astro.props;
+const href = pagePath(locale, 'services', serviceSlug(entry));
+---
+
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white transition-shadow hover:shadow-lg">
+  <Image
+    src={entry.data.image}
+    alt=""
+    widths={[400, 640, 800]}
+    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+    class="aspect-[4/3] w-full object-cover"
+  />
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-sm font-semibold text-slate-600">{String(entry.data.order).padStart(2, '0')}</p>
+    <Heading class="mt-1 text-lg">
+      <a
+        href={href}
+        class="text-navy-900 no-underline after:absolute after:inset-0 group-hover:underline"
+      >
+        {entry.data.title}
+      </a>
+    </Heading>
+    <p class="mt-2 line-clamp-3 text-slate-600">{entry.data.summary}</p>
+  </div>
+</article>

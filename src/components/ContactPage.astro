@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/ui';
+import { pageCopy } from '../i18n/pages';
+import { site } from '../data/site';
+import bureau from '../assets/images/photos/bureau.webp';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = pageCopy(locale).contact;
+---
+
+<section class="container-site grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
+  <div>
+    <h1 class="text-4xl md:text-5xl">{c.title}</h1>
+    <p class="mt-6 text-lg text-slate-600">{c.lead}</p>
+    <dl class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl bg-surface p-6">
+        <dt class="font-display font-semibold text-navy-900">{c.phone}</dt>
+        <dd class="mt-2">
+          <a href={site.phone.href} class="text-xl font-semibold">
+            {site.phone.display}
+          </a>
+        </dd>
+      </div>
+      <div class="rounded-2xl bg-surface p-6">
+        <dt class="font-display font-semibold text-navy-900">{c.office}</dt>
+        <dd class="mt-2 text-xl">{site.city}</dd>
+      </div>
+    </dl>
+    <p class="mt-8 rounded-2xl border border-black/10 p-5 text-slate-600">{c.formSoon}</p>
+    <a href={site.phone.href} class="btn-primary mt-6">
+      {c.phone}
+    </a>
+  </div>
+  <Image
+    src={bureau}
+    alt=""
+    widths={[400, 640]}
+    sizes="(min-width: 1024px) 40vw, 100vw"
+    loading="eager"
+    class="mx-auto aspect-[3/4] w-full max-w-md rounded-3xl object-cover"
+  />
+</section>

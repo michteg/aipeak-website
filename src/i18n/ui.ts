@@ -19,9 +19,9 @@ export type PageId = keyof typeof pageSlugs;
 
 export const ui = {
   en: {
-    'meta.title': 'AiPeak · Business & financial consulting in Kigali',
+    'meta.title': 'AiPeak · Business & financial consulting',
     'meta.description':
-      'AiPeak helps entrepreneurs, SMEs and public institutions grow with clear strategy, sound finances and disciplined execution.',
+      'AiPeak offers tailored business and financial consulting, focusing on investment opportunities and strategic growth for entrepreneurs and enterprises.',
     'nav.home': 'Home',
     'nav.services': 'Services',
     'nav.about': 'About',
@@ -29,17 +29,12 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.close': 'Close menu',
     'nav.language': 'Language',
-    'cta.book': 'Book a free 30-min call',
+    'cta.book': 'Get a free consultation',
     'cta.services': 'Explore our services',
     skip: 'Skip to content',
-    'hero.eyebrow': 'Business & financial consulting · Kigali',
-    'hero.title': 'Reach your next peak with a clear plan.',
-    'hero.lead':
-      'Strategy, finance and execution support for entrepreneurs, growing companies and public projects across Africa.',
-    'placeholder.title': 'Page under construction',
-    'placeholder.body':
-      'This page is part of the AiPeak website redesign and will be available soon.',
-    'footer.tagline': 'AiPeak guides businesses towards their strategic and financial goals.',
+    'legal.updated': 'Last updated:',
+    'footer.tagline':
+      'AiPeak is dedicated to guiding businesses towards achieving their strategic and financial goals. Our advisory services are built on innovation, expert insights and a commitment to entrepreneurial success.',
     'footer.company': 'Company',
     'footer.legal': 'Legal',
     'footer.office': 'Office',
@@ -55,9 +50,9 @@ export const ui = {
     '404.back': 'Back to home',
   },
   fr: {
-    'meta.title': 'AiPeak · Conseil en stratégie et en finance à Kigali',
+    'meta.title': 'AiPeak · Conseil en affaires et en finance',
     'meta.description':
-      'AiPeak aide les entrepreneurs, les PME et les institutions publiques à croître grâce à une stratégie claire, des finances solides et une exécution rigoureuse.',
+      "AiPeak propose des conseils en affaires et en finance sur mesure, axés sur les opportunités d'investissement et la croissance stratégique des entrepreneurs et des entreprises.",
     'nav.home': 'Accueil',
     'nav.services': 'Services',
     'nav.about': 'À propos',
@@ -65,18 +60,12 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.close': 'Fermer le menu',
     'nav.language': 'Langue',
-    'cta.book': 'Réserver un appel gratuit de 30 min',
+    'cta.book': 'Obtenir une consultation gratuite',
     'cta.services': 'Découvrir nos services',
     skip: 'Aller au contenu',
-    'hero.eyebrow': 'Conseil en stratégie et en finance · Kigali',
-    'hero.title': 'Atteignez votre prochain sommet avec un plan clair.',
-    'hero.lead':
-      "Stratégie, finance et accompagnement à l'exécution pour les entrepreneurs, les entreprises en croissance et les projets publics en Afrique.",
-    'placeholder.title': 'Page en construction',
-    'placeholder.body':
-      'Cette page fait partie de la refonte du site AiPeak et sera bientôt disponible.',
+    'legal.updated': 'Dernière mise à jour :',
     'footer.tagline':
-      'AiPeak accompagne les entreprises vers leurs objectifs stratégiques et financiers.',
+      "AiPeak s'engage à guider les entreprises vers leurs objectifs stratégiques et financiers. Nos services de conseil reposent sur l'innovation, l'expertise et un engagement envers la réussite entrepreneuriale.",
     'footer.company': 'Entreprise',
     'footer.legal': 'Informations légales',
     'footer.office': 'Bureau',

@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import Stats from './Stats.astro';
+import TeamGrid from './TeamGrid.astro';
+import CtaBand from './CtaBand.astro';
+import type { Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/utils';
+import { pageCopy } from '../i18n/pages';
+import michaud from '../assets/images/team/michaud-tegera.webp';
+import equipe from '../assets/images/photos/equipe-inclusive.webp';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = pageCopy(locale);
+const a = c.about;
+---
+
+<section class="bg-navy-900 text-white">
+  <div class="container-site py-16 md:py-24">
+    <h1 class="text-4xl text-white md:text-5xl">{a.title}</h1>
+    <p class="mt-6 max-w-3xl text-lg text-white/85 md:text-xl">{a.intro}</p>
+  </div>
+</section>
+
+<section class="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
+  <Image
+    src={michaud}
+    alt="Michaud TEGERA"
+    widths={[400, 640, 800]}
+    sizes="(min-width: 1024px) 40vw, 100vw"
+    class="mx-auto aspect-[4/5] w-full max-w-md rounded-3xl object-cover"
+  />
+  <div>
+    <h2 class="text-3xl md:text-4xl">Michaud TEGERA</h2>
+    <p class="mt-4 text-lg">{a.founder}</p>
+    <dl class="mt-8 space-y-5">
+      {a.traits.map((tr) => (
+        <div>
+          <dt class="font-display font-semibold text-navy-900">{tr.title}</dt>
+          <dd class="text-slate-600">{tr.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <figure class="mt-8 border-l-4 border-accent-700 pl-5">
+      <blockquote class="font-display text-xl text-navy-900">“{a.quote}”</blockquote>
+      <figcaption class="mt-2 text-slate-600">{a.quoteAuthor}</figcaption>
+    </figure>
+    <p class="mt-8 text-lg">{a.philosophy}</p>
+  </div>
+</section>
+
+<section class="bg-surface py-20">
+  <div class="container-site">
+    <Stats stats={c.stats} />
+  </div>
+</section>
+
+<TeamGrid locale={locale} title={c.teamTitle} />
+
+<section class="bg-navy-900 text-white">
+  <div class="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl text-white md:text-4xl">{a.trust.title}</h2>
+      <p class="mt-3 text-xl text-white/90">{a.trust.subtitle}</p>
+      <p class="mt-4 text-lg text-white/85">{a.trust.text}</p>
+      <ul class="mt-8 grid grid-cols-2 gap-4">
+        {a.trust.badges.map((b) => (
+          <li class="rounded-xl bg-white/10 px-4 py-3 font-semibold">{b}</li>
+        ))}
+      </ul>
+      <a href={pagePath(locale, 'contact')} class="btn-primary mt-8">
+        {a.trust.cta}
+      </a>
+    </div>
+    <Image
+      src={equipe}
+      alt=""
+      widths={[480, 720, 960]}
+      sizes="(min-width: 1024px) 45vw, 100vw"
+      class="aspect-[16/10] w-full rounded-3xl object-cover"
+    />
+  </div>
+</section>
+
+<section class="container-site py-16">
+  <h2 class="text-2xl md:text-3xl">{c.story.title}</h2>
+  <p class="mt-4 max-w-3xl text-lg text-slate-600">{a.origins}</p>
+</section>
+
+<CtaBand locale={locale} />

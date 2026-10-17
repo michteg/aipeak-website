@@ -1,24 +1,101 @@
 ---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Placeholder from '../../../components/Placeholder.astro';
+import CtaBand from '../../../components/CtaBand.astro';
 import { locales, type Locale } from '../../../i18n/ui';
-import { alternatesFor } from '../../../i18n/utils';
-import { services } from '../../../data/services';
+import { alternatesFor, pagePath, useTranslations } from '../../../i18n/utils';
+import { pageCopy } from '../../../i18n/pages';
+import { getServices, pillars, serviceSlug } from '../../../data/services';
 
-export function getStaticPaths() {
-  return locales.flatMap((locale) =>
-    services.map((service) => ({ params: { locale, slug: service.slug }, props: { service } })),
-  );
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    for (const entry of await getServices(locale)) {
+      paths.push({ params: { locale, slug: serviceSlug(entry) }, props: { entry } });
+    }
+  }
+  return paths;
 }
 
 const locale = Astro.params.locale as Locale;
-const { service } = Astro.props;
+const { entry } = Astro.props;
+const slug = serviceSlug(entry);
+const t = useTranslations(locale);
+const c = pageCopy(locale).service;
+const { Content } = await render(entry);
+const others = (await getServices(locale)).filter((s) => serviceSlug(s) !== slug);
 ---
 
 <BaseLayout
   locale={locale}
-  title={service.title[locale]}
-  alternates={alternatesFor('services', service.slug)}
+  title={entry.data.title}
+  description={entry.data.summary}
+  alternates={alternatesFor('services', slug)}
 >
-  <Placeholder locale={locale} title={service.title[locale]} />
+  <section class="bg-navy-900 text-white">
+    <div class="container-site grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-sm text-white/80">
+          <a href={pagePath(locale, 'services')} class="text-white/80 hover:text-white">
+            {t('nav.services')}
+          </a>
+          <span aria-hidden="true"> / </span>
+          <span>{pillars[entry.data.pillar][locale]}</span>
+        </nav>
+        <h1 class="mt-4 text-4xl text-white md:text-5xl">{entry.data.title}</h1>
+        <p class="mt-5 text-lg text-white/85">{entry.data.summary}</p>
+        <a href={pagePath(locale, 'contact')} class="btn-primary mt-8">
+          {t('cta.book')}
+        </a>
+      </div>
+      <Image
+        src={entry.data.image}
+        alt=""
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        loading="eager"
+        class="aspect-[16/10] w-full rounded-3xl object-cover"
+      />
+    </div>
+  </section>
+
+  <div class="container-site grid gap-12 py-16 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+      <h2 class="text-2xl md:text-3xl">{c.overview}</h2>
+      <div class="prose-aipeak mt-4 space-y-4 text-lg text-ink">
+        <Content />
+      </div>
+
+      <h2 class="mt-12 text-2xl md:text-3xl">{c.features}</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+        {entry.data.features.map((f) => (
+          <li class="rounded-2xl bg-surface p-6">
+            <h3 class="text-lg">{f.title}</h3>
+            <p class="mt-2 text-slate-600">{f.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="mt-12 text-2xl md:text-3xl">{c.benefits}</h2>
+      <p class="mt-4 text-lg">{entry.data.benefits}</p>
+    </div>
+
+    <aside aria-labelledby="others-title">
+      <h2 id="others-title" class="text-xl">
+        {c.others}
+      </h2>
+      <ul class="mt-4 divide-y divide-black/10 border-y border-black/10">
+        {others.map((s) => (
+          <li>
+            <a href={pagePath(locale, 'services', serviceSlug(s))} class="block py-3 font-semibold">
+              {s.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+
+  <CtaBand locale={locale} />
 </BaseLayout>

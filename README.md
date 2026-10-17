@@ -12,7 +12,7 @@ Dépôt de référence pour la refonte complète de [www.aipeak.io](https://www.
 | 3. Plan de développement (avec 3D)     | ✅                                                    | [docs/03-plan-developpement.md](docs/03-plan-developpement.md)         |
 | 4. Exigences responsive et performance | ✅                                                    | [docs/04-responsive-performance.md](docs/04-responsive-performance.md) |
 | Phase 0 du plan : socle technique      | ✅ Astro 7, i18n EN/FR, CI, redirections              | [docs/05-phase-0-socle.md](docs/05-phase-0-socle.md)                   |
-| Phase 1 : contenu et design            | ⏳ en attente des contenus                            | [docs/03-plan-developpement.md §7](docs/03-plan-developpement.md)      |
+| Phase 1 : contenus de l'ancien site    | ✅ textes EN/FR, photos, logo, CGV                    | [docs/06-phase-1-contenus.md](docs/06-phase-1-contenus.md)             |
 
 ## Organisation
 
