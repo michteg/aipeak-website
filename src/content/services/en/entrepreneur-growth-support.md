@@ -11,9 +11,9 @@ features:
     text: 'Templates, methods and resources to structure your growth.'
   - title: 'Network'
     text: 'Introductions to experienced business leaders and potential investors.'
-benefits: 'You are no longer alone with your decisions: you have a coach, a method and a network.'
+benefits: 'You make your decisions with a coach, a method and a network behind you.'
 ---
 
-Being an entrepreneur can be lonely. Our coaches help you take a step back, make better decisions and keep going.
+Being an entrepreneur can be lonely. Our coaches help you see your business from the outside, make better decisions and keep going.
 
 We combine one-to-one mentoring with practical tools and introductions to the right people.

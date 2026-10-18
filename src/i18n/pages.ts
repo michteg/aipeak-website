@@ -17,8 +17,8 @@ export const copy = {
       'Free 30-minute call',
     ],
     method: {
-      title: 'Three simple steps to move forward',
-      lead: 'No jargon, no thick reports nobody reads. We work in short, concrete steps you can act on.',
+      title: 'From first call to a working plan',
+      lead: 'We work in short steps, and each one ends with a decision or an action you can take.',
       steps: [
         {
           title: 'Book a call',
@@ -26,7 +26,7 @@ export const copy = {
         },
         {
           title: 'Meet an expert',
-          text: 'We listen to your situation and goals, then tell you plainly where we can help and how.',
+          text: 'We listen to your situation and goals, then tell you where we can help and how.',
         },
         {
           title: 'Get results',
@@ -35,7 +35,7 @@ export const copy = {
       ],
     },
     statement:
-      'A business grows faster with an outside eye that knows the terrain: one that helps you choose the right direction and build steady revenue over time.',
+      'An outside adviser who knows your market helps you choose a direction sooner and build revenue that lasts.',
     stats: [
       {
         value: '138+',
@@ -56,17 +56,17 @@ export const copy = {
     expert: {
       title: 'Advice you can act on',
       text: [
-        'Every business is different. We start from your figures, your market and your ambitions to build a strategy that fits, then we help you carry it out.',
-        'Whether you are launching, structuring your finances or expanding abroad, you work with one team from start to finish.',
+        'We start from your figures, your market and your ambitions to build a strategy that fits, then we help you carry it out.',
+        'You work with the same team from start to finish, from launch and financing to your first steps abroad.',
       ],
     },
     servicesIntro: {
       title: 'Eight ways we help you grow',
-      lead: 'Strategy, finance and support for entrepreneurs: pick the service that matches where you are today. Not sure which one? The free call is there for that.',
+      lead: 'Pick the service that matches where you are today. Not sure which one fits? Ask us during the free call.',
     },
     story: {
       title: 'Built by an entrepreneur, for entrepreneurs',
-      text: 'AiPeak was founded in Kigali by Michaud TEGERA, after years leading company mergers and multinational projects. Our conviction: with the right support, any serious project can succeed.',
+      text: 'AiPeak was founded in Kigali by Michaud TEGERA, after years leading company mergers and multinational projects. He started it to give local founders the calibre of advice that large companies pay for.',
       cta: 'Learn about us',
     },
     teamTitle: 'Our team',
@@ -76,7 +76,7 @@ export const copy = {
     about: {
       title: 'Our story',
       intro:
-        'AiPeak was born from a simple idea: entrepreneurs in Rwanda and across Africa deserve the same quality of strategic and financial advice as large corporations. We bring that advice within reach, in plain language and with a long-term commitment.',
+        'Entrepreneurs in Rwanda and across Africa deserve the same strategic and financial advice as large corporations. AiPeak brings that advice within reach, in plain language and for the long term.',
       founder:
         'Michaud TEGERA founded AiPeak after a career leading company mergers and multinational projects. Self-taught and resilient, he knows from experience what it takes to build a business.',
       traits: [
@@ -93,7 +93,7 @@ export const copy = {
       quote: 'The only limit to our realization of tomorrow will be our doubts of today.',
       quoteAuthor: 'Franklin D. Roosevelt',
       philosophy:
-        'At AiPeak, Michaud’s conviction guides every engagement: belief and the right guidance make the impossible possible.',
+        'Michaud brings that idea to every engagement. We help you replace doubts with facts, so you can decide and move.',
       trust: {
         title: 'Experienced, reliable advisers',
         subtitle: 'Precise advice from consultants who have done it before.',
@@ -102,7 +102,7 @@ export const copy = {
         cta: 'Book an appointment',
       },
       origins:
-        'From day one, AiPeak has rested on two things: sharp strategic thinking and the courage to innovate.',
+        'Since day one, AiPeak has combined rigorous strategic thinking with a willingness to try new approaches.',
     },
     contact: {
       title: 'Tell us about your project',
@@ -110,7 +110,7 @@ export const copy = {
       phone: 'Call us',
       office: 'Our office',
       formSoon:
-        'Online booking and the contact form will open with the new website. In the meantime, call us directly.',
+        'Online booking and the contact form will open with the new website. In the meantime, call us.',
     },
     service: {
       overview: 'Overview',
@@ -134,8 +134,8 @@ export const copy = {
       'Appel gratuit de 30 minutes',
     ],
     method: {
-      title: 'Trois étapes simples pour avancer',
-      lead: 'Pas de jargon ni de rapports épais que personne ne lit. Nous avançons par étapes courtes et concrètes, que vous pouvez appliquer.',
+      title: 'Du premier appel à un plan concret',
+      lead: 'Nous avançons par étapes courtes, et chacune se termine par une décision ou une action que vous pouvez mener.',
       steps: [
         {
           title: 'Réserver un appel',
@@ -143,7 +143,7 @@ export const copy = {
         },
         {
           title: 'Rencontrer un expert',
-          text: 'Nous écoutons votre situation et vos objectifs, puis nous vous disons clairement où et comment nous pouvons vous aider.',
+          text: 'Nous écoutons votre situation et vos objectifs, puis nous vous disons où et comment nous pouvons vous aider.',
         },
         {
           title: 'Obtenir des résultats',
@@ -152,7 +152,7 @@ export const copy = {
       ],
     },
     statement:
-      'Une entreprise grandit plus vite avec un regard extérieur qui connaît le terrain : quelqu’un qui aide à choisir la bonne direction et à bâtir des revenus réguliers dans la durée.',
+      'Un conseiller extérieur qui connaît votre marché vous aide à choisir votre cap plus tôt et à bâtir des revenus qui durent.',
     stats: [
       {
         value: '138+',
@@ -173,17 +173,17 @@ export const copy = {
     expert: {
       title: 'Des conseils que vous pouvez appliquer',
       text: [
-        'Chaque entreprise est différente. Nous partons de vos chiffres, de votre marché et de vos ambitions pour construire une stratégie qui vous ressemble, puis nous vous aidons à la mettre en œuvre.',
-        'Que vous lanciez votre activité, structuriez vos finances ou visiez l’international, vous travaillez avec la même équipe du début à la fin.',
+        'Nous partons de vos chiffres, de votre marché et de vos ambitions pour construire une stratégie qui vous ressemble, puis nous vous aidons à la mettre en œuvre.',
+        'Vous travaillez avec la même équipe du début à la fin, du lancement au financement jusqu’à vos premiers pas à l’international.',
       ],
     },
     servicesIntro: {
       title: 'Huit façons de vous aider à grandir',
-      lead: 'Stratégie, finance et accompagnement des entrepreneurs : choisissez le service qui correspond à votre situation. Vous hésitez ? L’appel gratuit est fait pour ça.',
+      lead: 'Choisissez le service qui correspond à votre situation. Vous hésitez ? Posez-nous la question pendant l’appel gratuit.',
     },
     story: {
       title: 'Créée par un entrepreneur, pour les entrepreneurs',
-      text: 'AiPeak a été fondée à Kigali par Michaud TEGERA, après des années à piloter des fusions d’entreprises et des projets multinationaux. Notre conviction : avec le bon accompagnement, tout projet sérieux peut réussir.',
+      text: 'AiPeak a été fondée à Kigali par Michaud TEGERA, après des années à piloter des fusions d’entreprises et des projets multinationaux. Il l’a créée pour offrir aux entrepreneurs d’ici le niveau de conseil que s’offrent les grands groupes.',
       cta: 'Découvrir qui nous sommes',
     },
     teamTitle: 'Notre équipe',
@@ -196,7 +196,7 @@ export const copy = {
     about: {
       title: 'Notre histoire',
       intro:
-        'AiPeak est née d’une idée simple : les entrepreneurs du Rwanda et d’Afrique méritent des conseils stratégiques et financiers de la même qualité que ceux des grands groupes. Nous les rendons accessibles, dans un langage clair et avec un engagement sur la durée.',
+        'Les entrepreneurs du Rwanda et d’Afrique méritent des conseils stratégiques et financiers de la même qualité que ceux des grands groupes. AiPeak les rend accessibles, dans un langage clair et sur la durée.',
       founder:
         'Michaud TEGERA a fondé AiPeak après une carrière à la tête de fusions d’entreprises et de projets multinationaux. Autodidacte et résilient, il sait d’expérience ce que demande la création d’une entreprise.',
       traits: [
@@ -216,7 +216,7 @@ export const copy = {
       quote: 'La seule limite à la réalisation de demain sera nos doutes d’aujourd’hui.',
       quoteAuthor: 'Franklin D. Roosevelt',
       philosophy:
-        'Chez AiPeak, la conviction de Michaud guide chaque mission : la confiance et le bon accompagnement rendent l’impossible possible.',
+        'Michaud applique cette idée à chaque mission. Nous vous aidons à remplacer vos doutes par des faits, pour décider et avancer.',
       trust: {
         title: 'Des conseillers expérimentés et fiables',
         subtitle: 'Des conseils précis, par des consultants qui l’ont déjà fait.',
@@ -230,7 +230,7 @@ export const copy = {
         cta: 'Prendre rendez-vous',
       },
       origins:
-        'Depuis le premier jour, AiPeak repose sur deux piliers : une réflexion stratégique rigoureuse et le courage d’innover.',
+        'Depuis le premier jour, AiPeak associe une réflexion stratégique rigoureuse au goût d’essayer de nouvelles approches.',
     },
     contact: {
       title: 'Parlez-nous de votre projet',
@@ -238,7 +238,7 @@ export const copy = {
       phone: 'Appelez-nous',
       office: 'Notre bureau',
       formSoon:
-        'La réservation en ligne et le formulaire de contact ouvriront avec le nouveau site. En attendant, appelez-nous directement.',
+        'La réservation en ligne et le formulaire de contact ouvriront avec le nouveau site. En attendant, appelez-nous.',
     },
     service: {
       overview: 'En bref',

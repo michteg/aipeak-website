@@ -11,7 +11,7 @@ features:
     text: 'Modèles, méthodes et ressources pour structurer votre croissance.'
   - title: 'Réseau'
     text: 'Des mises en relation avec des dirigeants expérimentés et des investisseurs potentiels.'
-benefits: "Vous n'êtes plus seul face à vos décisions : vous avez un coach, une méthode et un réseau."
+benefits: 'Vous prenez vos décisions avec un coach, une méthode et un réseau derrière vous.'
 ---
 
 Entreprendre peut être solitaire. Nos coachs vous aident à prendre du recul, à mieux décider et à tenir dans la durée.

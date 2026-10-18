@@ -13,9 +13,9 @@ features:
     text: 'Clear steps, owners and deadlines, so the strategy turns into action.'
   - title: 'Ongoing support'
     text: 'We adjust the plan with you as your market and your company change.'
-benefits: 'You stop reacting and start steering: decisions are based on facts, priorities are clear and your team knows where it is going.'
+benefits: 'You steer the company: your decisions rest on facts, your priorities are clear and your team knows where it is going.'
 ---
 
 Many companies grow without a clear direction. We start by understanding yours in depth: your position in the market, your competitors and your ambitions.
 
-Then we build a strategy you can actually carry out, and we stay with you while you do.
+Then we build a strategy you can carry out, and we stay with you while you do.

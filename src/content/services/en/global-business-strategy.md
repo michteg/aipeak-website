@@ -8,12 +8,12 @@ features:
   - title: 'International expansion'
     text: 'Choosing the right markets and the right way to enter them, based on your strengths.'
   - title: 'Mergers and acquisitions'
-    text: 'Support from due diligence to integration, so the deal creates real value.'
+    text: 'Support from due diligence to integration, so the deal creates value.'
   - title: 'Cross-border market analysis'
-    text: 'Trends, regulations and competition in your target markets, explained clearly.'
+    text: 'Trends, regulations and competition in your target markets, in plain language.'
 benefits: 'You enter new markets with a clear plan and fewer surprises, in line with your overall strategy.'
 ---
 
-Going international is a big step. Our founder has led company mergers and multinational projects, and we put that experience at your service.
+Our founder has led company mergers and multinational projects, and we put that experience at your service.
 
-Whether you are targeting the East African Community, the rest of Africa or beyond, we help you prepare and succeed.
+We help you prepare for the East African Community, the rest of the continent or markets further away.
