@@ -60,6 +60,16 @@
   :is(.bg-navy-900, .bg-navy-950) > * {
     --focus-ring: #fff;
   }
+  /* Browser surfaces carry the palette too: selection, caret, native controls, scrollbars. */
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent-500) 28%, white);
+    color: var(--color-navy-950);
+  }
+  html {
+    accent-color: var(--color-accent-700);
+    caret-color: var(--color-accent-700);
+    scrollbar-color: var(--color-navy-700) transparent;
+  }
   :focus-visible {
     @apply outline-3 outline-offset-2;
     outline-color: var(--focus-ring);

@@ -23,8 +23,7 @@ const href = pagePath(locale, 'services', serviceSlug(entry));
     class="aspect-[4/3] w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
   />
   <div class="flex flex-1 flex-col p-5">
-    <p class="text-sm font-semibold text-slate-600">{String(entry.data.order).padStart(2, '0')}</p>
-    <Heading class="mt-1 text-lg">
+    <Heading class="text-lg">
       <a
         href={href}
         class="text-navy-900 no-underline outline-none after:absolute after:inset-0 group-hover:underline"

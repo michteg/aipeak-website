@@ -61,12 +61,10 @@ export const copy = {
       ],
     },
     servicesIntro: {
-      eyebrow: 'Our services',
       title: 'Eight ways we help you grow',
       lead: 'Strategy, finance and support for entrepreneurs: pick the service that matches where you are today. Not sure which one? The free call is there for that.',
     },
     story: {
-      eyebrow: 'Our story',
       title: 'Built by an entrepreneur, for entrepreneurs',
       text: 'AiPeak was founded in Kigali by Michaud TEGERA, after years leading company mergers and multinational projects. Our conviction: with the right support, any serious project can succeed.',
       cta: 'Learn about us',
@@ -180,12 +178,10 @@ export const copy = {
       ],
     },
     servicesIntro: {
-      eyebrow: 'Nos services',
       title: 'Huit façons de vous aider à grandir',
       lead: 'Stratégie, finance et accompagnement des entrepreneurs : choisissez le service qui correspond à votre situation. Vous hésitez ? L’appel gratuit est fait pour ça.',
     },
     story: {
-      eyebrow: 'Notre histoire',
       title: 'Créée par un entrepreneur, pour les entrepreneurs',
       text: 'AiPeak a été fondée à Kigali par Michaud TEGERA, après des années à piloter des fusions d’entreprises et des projets multinationaux. Notre conviction : avec le bon accompagnement, tout projet sérieux peut réussir.',
       cta: 'Découvrir qui nous sommes',

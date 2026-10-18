@@ -51,4 +51,4 @@ Inventaire honnête de ce qui a réellement servi pendant les étapes 0 à 4 (se
 | **Impeccable**                      | Introuvable dans cette session                                                                    | Non utilisé                                                                                                                                                                          |
 | **Taste**                           | Introuvable dans cette session                                                                    | Non utilisé                                                                                                                                                                          |
 
-Un skill ajouté au compte claude.ai n'apparaît que dans les sessions ouvertes après son ajout ; une fois emil-design-eng, Impeccable et Taste ajoutés, une nouvelle session pourra les appliquer.
+Ces skills étaient installés en local sur le Mac (`~/.agents/skills`), pas sur le compte claude.ai : les sessions cloud ne les voient pas tant qu'ils ne sont pas importés sur le compte.
