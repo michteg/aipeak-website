@@ -27,7 +27,7 @@ const services = await getServices(locale);
   <section class="relative isolate overflow-hidden bg-navy-900 text-white">
     <SummitBackdrop />
     <div class="container-site relative pt-16 pb-56 sm:pb-64 md:pt-24 lg:pb-72">
-      <div class="max-w-2xl">
+      <div class="hero-in max-w-2xl">
         <p class="font-semibold text-white/80">{c.hero.eyebrow}</p>
         <h1 class="mt-4 text-(length:--text-display) leading-(--text-display--line-height) text-white">
           {c.hero.title}
@@ -60,7 +60,9 @@ const services = await getServices(locale);
 
   <section class="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
     <div>
-      <h2 class="text-3xl md:text-4xl">{c.method.title}</h2>
+      <h2 class="text-3xl md:text-4xl" data-reveal>
+        {c.method.title}
+      </h2>
       <p class="mt-4 text-lg text-slate-600">{c.method.lead}</p>
       <ol class="method-steps mt-10 space-y-8">
         {c.method.steps.map((s, i) => (
@@ -77,6 +79,7 @@ const services = await getServices(locale);
       </ol>
     </div>
     <Image
+      data-reveal
       src={methode}
       alt=""
       widths={[400, 640, 800]}
@@ -87,7 +90,10 @@ const services = await getServices(locale);
 
   <section class="bg-surface py-20">
     <div class="container-site">
-      <p class="mx-auto max-w-3xl text-center font-display text-2xl text-navy-900 md:text-3xl">
+      <p
+        data-reveal
+        class="mx-auto max-w-3xl text-center font-display text-2xl text-navy-900 md:text-3xl"
+      >
         {c.statement}
       </p>
       <div class="mt-12">
@@ -97,7 +103,9 @@ const services = await getServices(locale);
   </section>
 
   <section class="container-site py-20">
-    <h2 class="text-3xl md:text-4xl">{c.servicesIntro.title}</h2>
+    <h2 class="text-3xl md:text-4xl" data-reveal>
+      {c.servicesIntro.title}
+    </h2>
     <p class="mt-4 max-w-3xl text-lg text-slate-600">{c.servicesIntro.lead}</p>
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s) => (
@@ -114,9 +122,12 @@ const services = await getServices(locale);
         widths={[400, 640, 800]}
         sizes="(min-width: 1024px) 40vw, 100vw"
         class="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl object-cover"
+        data-reveal
       />
       <div>
-        <h2 class="text-3xl text-white md:text-4xl">{c.story.title}</h2>
+        <h2 class="text-3xl text-white md:text-4xl" data-reveal>
+          {c.story.title}
+        </h2>
         <p class="mt-6 text-lg text-white/85">{c.story.text}</p>
         <a href={pagePath(locale, 'about')} class="btn-primary mt-8">
           {c.story.cta}

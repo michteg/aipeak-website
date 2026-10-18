@@ -11,12 +11,12 @@ const { locale, title } = Astro.props;
 ---
 
 <section class="container-site py-20" aria-labelledby="team-title">
-  <h2 id="team-title" class="text-3xl md:text-4xl">
+  <h2 id="team-title" class="text-3xl md:text-4xl" data-reveal>
     {title}
   </h2>
   <ul class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
     {team.map((m) => (
-      <li>
+      <li data-reveal>
         <Image
           src={m.photo}
           alt={m.name}

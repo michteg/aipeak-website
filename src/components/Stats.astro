@@ -9,7 +9,7 @@ const { stats } = Astro.props;
 
 <dl class="grid gap-6 md:grid-cols-3" data-stats>
   {stats.map((s) => (
-    <div class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-black/5">
+    <div data-reveal class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-black/5">
       <dt class="text-lg font-semibold text-navy-900">{s.label}</dt>
       <dd class="order-first font-display text-5xl font-semibold text-accent-700 tabular-nums">
         {/* The counter is visual only; screen readers get the final value at once. */}

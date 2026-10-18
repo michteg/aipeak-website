@@ -14,6 +14,7 @@ import {
   PlaneGeometry,
   Points,
   PointsMaterial,
+  RingGeometry,
   Scene,
   SphereGeometry,
   TubeGeometry,
@@ -26,6 +27,7 @@ const NAVY = new Color('#1f3942');
 const NAVY_LIGHT = new Color('#2f5f70');
 const SNOW = new Color('#a9c4cc');
 const ORANGE = new Color('#f65d36');
+const GLOW = new Color('#ffb59c');
 
 // Deterministic pseudo-random so the summit has the same shape on every visit.
 function rng(seed: number) {
@@ -90,16 +92,56 @@ function buildPath() {
   ].map(([x, z]) => new Vector3(x, height(x, z, 0.5) + 0.3, z));
   const curve = new CatmullRomCurve3(points, false, 'centripetal');
   const path = new Mesh(
-    new TubeGeometry(curve, 120, 0.05, 6),
+    new TubeGeometry(curve, PATH_SEGMENTS, 0.05, PATH_SIDES),
     new MeshBasicMaterial({ color: ORANGE }),
   );
+  const summit = points[points.length - 1].clone().add(new Vector3(0, 0.15, 0));
   const beacon = new Mesh(
     new SphereGeometry(0.16, 16, 12),
-    new MeshBasicMaterial({ color: ORANGE }),
+    new MeshBasicMaterial({ color: ORANGE, transparent: true }),
   );
-  beacon.position.copy(points[points.length - 1]).add(new Vector3(0, 0.15, 0));
-  return { path, beacon };
+  beacon.position.copy(summit);
+  // Glowing head that leads the path while it draws, then travels it again as a spark.
+  const glow = () =>
+    new Mesh(
+      new SphereGeometry(0.11, 12, 10),
+      new MeshBasicMaterial({
+        color: GLOW,
+        transparent: true,
+        blending: AdditiveBlending,
+        depthWrite: false,
+      }),
+    );
+  const head = glow();
+  const spark = glow();
+  // A flat ring that pulses out from the summit once it is reached.
+  const ring = new Mesh(
+    new RingGeometry(0.2, 0.26, 40),
+    new MeshBasicMaterial({
+      color: ORANGE,
+      transparent: true,
+      opacity: 0,
+      blending: AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.copy(summit).add(new Vector3(0, -0.1, 0));
+  return { curve, path, beacon, head, spark, ring };
 }
+
+const PATH_SEGMENTS = 120;
+const PATH_SIDES = 6;
+
+/** Shows the first `t` (0 to 1) of the tube, cut on whole segments. */
+function drawPath(path: Mesh, t: number) {
+  const perSegment = PATH_SIDES * 6;
+  path.geometry.setDrawRange(0, Math.round(PATH_SEGMENTS * t) * perSegment);
+}
+
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
 
 function buildParticles(count: number) {
   const random = rng(7);
@@ -145,8 +187,8 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
   scene.add(sun);
 
   scene.add(buildTerrain());
-  const { path, beacon } = buildPath();
-  scene.add(path, beacon);
+  const { curve, path, beacon, head, spark, ring } = buildPath();
+  scene.add(path, beacon, head, spark, ring);
   const particles = buildParticles(canvas.clientWidth < 1024 ? 400 : 900);
   scene.add(particles);
 
@@ -167,6 +209,7 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
   resize();
 
   if (still) {
+    head.visible = spark.visible = false;
     renderer.render(scene, camera);
     return () => renderer.dispose();
   }
@@ -181,17 +224,70 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
 
+  // Intro: the path climbs from the valley to the summit, then the summit lights up.
+  const DELAY = 0.5;
+  const CLIMB = 2.8;
+  const ARRIVE = DELAY + CLIMB;
+  const SPARK_EVERY = 5;
+  const SPARK_TRIP = 2.2;
+  const cam = camera.position.clone().add(new Vector3(0, 0.6, 2.2));
+  camera.position.copy(cam);
+  spark.visible = false;
+
   let visible = true;
   let frame = 0;
+  let clock = 0;
+  let last = 0;
   const loop = (time: number) => {
     frame = requestAnimationFrame(loop);
-    if (!visible || document.hidden) return;
-    const t = time / 1000;
-    camera.position.x += (base.x + pointer.x * 1.6 - camera.position.x) * 0.04;
-    camera.position.y += (base.y - pointer.y * 0.8 - camera.position.y) * 0.04;
+    if (!visible || document.hidden) {
+      last = time;
+      return;
+    }
+    // Animation time only advances while the scene is on screen, so nobody misses the climb.
+    clock += Math.min((time - (last || time)) / 1000, 0.1);
+    last = time;
+    const t = clock;
+
+    const climb = easeInOut(clamp01((t - DELAY) / CLIMB));
+    drawPath(path, climb);
+    head.visible = climb > 0 && climb < 1;
+    head.position.copy(curve.getPointAt(Math.max(climb, 0.001)));
+    head.scale.setScalar(1 + Math.sin(t * 14) * 0.15);
+
+    // Beacon grows in once the head arrives (never from zero), then breathes.
+    const arrive = easeOut(clamp01((t - ARRIVE) / 0.6));
+    const beaconMaterial = beacon.material as MeshBasicMaterial;
+    beaconMaterial.opacity = arrive;
+    beacon.scale.setScalar((0.6 + 0.4 * arrive) * (1 + Math.sin(t * 2.4) * 0.18 * arrive));
+
+    // Ring ripples out from the summit every two seconds after arrival.
+    const ringMaterial = ring.material as MeshBasicMaterial;
+    if (t > ARRIVE) {
+      const r = ((t - ARRIVE) % 2) / 2;
+      ring.scale.setScalar(1 + r * 5);
+      ringMaterial.opacity = 0.7 * (1 - r) ** 2;
+    } else ringMaterial.opacity = 0;
+
+    // A spark retraces the path at intervals, so the climb keeps living.
+    const cycle = t - ARRIVE - 1;
+    const sparkT = cycle > 0 ? (cycle % SPARK_EVERY) / SPARK_TRIP : 2;
+    spark.visible = sparkT < 1;
+    if (spark.visible) {
+      spark.position.copy(curve.getPointAt(easeInOut(sparkT)));
+      (spark.material as MeshBasicMaterial).opacity = Math.sin(sparkT * Math.PI);
+    }
+
+    // Camera settles in during the climb, then follows the pointer.
+    const settle = easeOut(clamp01(t / (ARRIVE + 0.4)));
+    const goalX = base.x + pointer.x * 1.6;
+    const goalY = base.y - pointer.y * 0.8;
+    cam.x += (goalX - cam.x) * 0.04;
+    cam.y += (goalY + 0.6 * (1 - settle) - cam.y) * 0.04;
+    cam.z = base.z + 2.2 * (1 - settle);
+    camera.position.copy(cam);
     camera.lookAt(target);
     particles.rotation.y = t * 0.015;
-    beacon.scale.setScalar(1 + Math.sin(t * 2.4) * 0.18);
     renderer.render(scene, camera);
   };
   const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));

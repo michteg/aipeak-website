@@ -220,3 +220,53 @@
     background-color: var(--color-accent-700);
   }
 }
+
+/*
+ * Home hero: eyebrow, title, lead and buttons rise in one after the other on load.
+ * Starts at 1% opacity, not 0, so the title still counts as the LCP element.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in > * {
+    animation-name: hero-in;
+    animation-duration: 700ms;
+    animation-timing-function: var(--ease-out);
+    animation-fill-mode: both;
+  }
+  .hero-in > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .hero-in > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .hero-in > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(16px);
+  }
+}
+
+/*
+ * Blocks marked data-reveal rise into place as they scroll into view. Pure CSS:
+ * browsers without scroll-driven animations and reduced-motion users see them at rest.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation-name: reveal;
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+}
