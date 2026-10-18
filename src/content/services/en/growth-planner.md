@@ -11,7 +11,7 @@ features:
     text: 'Research to spot the most promising opportunities and size them.'
   - title: 'Scaling your operations'
     text: 'A plan to grow your team, processes and tools without breaking what works.'
-benefits: 'You grow on purpose, with milestones you can measure, instead of by chance.'
+benefits: 'You choose how you grow, with milestones you can measure.'
 ---
 
 Growing too fast can be as risky as not growing at all. We help you choose where to grow and how fast.

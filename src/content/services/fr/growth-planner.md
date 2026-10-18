@@ -11,7 +11,7 @@ features:
     text: 'Des recherches pour repérer les opportunités les plus prometteuses et les chiffrer.'
   - title: 'Passage à l’échelle'
     text: 'Un plan pour faire grandir votre équipe, vos processus et vos outils sans casser ce qui marche.'
-benefits: 'Vous grandissez par choix, avec des étapes mesurables, et non par hasard.'
+benefits: 'Vous choisissez votre croissance, avec des étapes mesurables.'
 ---
 
 Grandir trop vite peut être aussi risqué que ne pas grandir. Nous vous aidons à choisir où croître et à quel rythme.

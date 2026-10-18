@@ -11,9 +11,9 @@ features:
     text: 'Les bons outils numériques choisis et mis en place pour votre projet.'
   - title: 'Gestion des risques'
     text: "Les risques repérés tôt et traités avant qu'ils ne deviennent des problèmes."
-benefits: 'Vous gardez la maîtrise des délais et des coûts, et vos équipes savent exactement quoi faire.'
+benefits: 'Vous gardez la maîtrise des délais et des coûts, et vos équipes savent quoi faire ensuite.'
 ---
 
-Une bonne idée ne suffit pas : il faut la livrer. Nous structurons votre projet et le pilotons avec vous jusqu'au bout.
+Nous structurons votre projet et le pilotons avec vous jusqu'au bout.
 
 Nouveau produit, déploiement technologique ou projet d'investissement : vous recevez un suivi régulier et transparent.
