@@ -11,7 +11,7 @@ features:
     text: 'Advice aligned with public policy goals, rules and procurement.'
   - title: 'Project delivery'
     text: 'Oversight of public projects from design to completion.'
-benefits: 'Your public projects are delivered efficiently, with lasting impact for the people they serve.'
+benefits: 'You deliver your public projects with lasting impact for the people they serve.'
 ---
 
 Public projects have their own constraints: rules, many stakeholders and a duty of results. We know them.

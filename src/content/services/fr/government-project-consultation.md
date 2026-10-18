@@ -11,7 +11,7 @@ features:
     text: 'Des conseils alignés sur les politiques publiques, les règles et les marchés publics.'
   - title: 'Conduite de projet'
     text: 'Le pilotage des projets publics, de la conception à la livraison.'
-benefits: 'Vos projets publics sont menés efficacement, avec un impact durable pour les personnes qu’ils servent.'
+benefits: 'Vous menez vos projets publics avec un impact durable pour les personnes qu’ils servent.'
 ---
 
 Les projets publics ont leurs propres contraintes : des règles, de nombreux acteurs et une obligation de résultats. Nous les connaissons.
