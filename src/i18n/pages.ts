@@ -7,6 +7,9 @@ export const copy = {
       eyebrow: 'Business & financial consulting · Kigali',
       title: 'Reach your next peak with a clear plan.',
       lead: 'Strategy, finance and execution support for entrepreneurs, growing companies and public projects across Africa.',
+      /** The five pillars of an engagement, shown as milestones on the path to the summit. */
+      milestones: ['Diagnosis', 'Strategy', 'Financing', 'Execution', 'Success'],
+      milestonesLabel: 'Our five-step support',
     },
     benefits: [
       'Clear strategic roadmap',
@@ -124,6 +127,8 @@ export const copy = {
       eyebrow: 'Conseil en stratégie et en finance · Kigali',
       title: 'Atteignez votre prochain sommet avec un plan clair.',
       lead: 'Stratégie, finance et accompagnement à l’exécution pour les entrepreneurs, les entreprises en croissance et les projets publics en Afrique.',
+      milestones: ['Diagnostic', 'Stratégie', 'Financement', 'Mise en œuvre', 'Réussite'],
+      milestonesLabel: 'Notre accompagnement en cinq étapes',
     },
     benefits: [
       'Feuille de route claire',

@@ -1,6 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import still from '../assets/images/3d/summit-still.webp';
+
+interface Props {
+  /** Milestone names, from the foot of the path to the summit. */
+  milestones: string[];
+}
+const { milestones } = Astro.props;
 ---
 
 <!--
@@ -19,6 +25,14 @@ import still from '../assets/images/3d/summit-still.webp';
     class="summit-still absolute inset-x-0 bottom-0 h-[45%] w-full object-cover object-[70%_100%] sm:h-[60%] md:h-full"
   />
   <canvas class="summit-canvas absolute inset-0 size-full"></canvas>
+  <ol class="summit-labels">
+    {milestones.map((m, i) => (
+      <li class="summit-label" data-milestone>
+        <span class="summit-label-index">{i + 1}</span>
+        {m}
+      </li>
+    ))}
+  </ol>
 </div>
 
 <style>
@@ -32,6 +46,62 @@ import still from '../assets/images/3d/summit-still.webp';
   [data-summit][data-live] .summit-still {
     opacity: 0;
     transition: opacity 1.2s ease;
+  }
+  /* Labels follow their milestone on screen; the scene sets their position each frame. */
+  .summit-labels {
+    display: none;
+  }
+  [data-summit][data-live] .summit-labels {
+    display: block;
+  }
+  .summit-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-navy-950) 78%, transparent);
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(1rem, -50%) scale(0.92);
+    transform-origin: left center;
+    transition:
+      opacity 400ms var(--ease-out),
+      transform 400ms var(--ease-out);
+  }
+  .summit-label[data-on] {
+    opacity: 1;
+    transform: translate(1rem, -50%);
+  }
+  .summit-label[data-flip] {
+    transform-origin: right center;
+    transform: translate(calc(-100% - 1rem), -50%) scale(0.92);
+  }
+  .summit-label[data-flip][data-on] {
+    transform: translate(calc(-100% - 1rem), -50%);
+  }
+  .summit-label:last-child {
+    background: var(--color-accent-700);
+  }
+  .summit-label-index {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--color-accent-700);
+    color: white;
+    font-size: 0.75rem;
+  }
+  .summit-label:last-child .summit-label-index {
+    background: white;
+    color: var(--color-accent-700);
   }
 </style>
 
@@ -54,8 +124,11 @@ import still from '../assets/images/3d/summit-still.webp';
     const start = () =>
       import('../scripts/summit-scene')
         .then(({ mountSummit }) => {
-          mountSummit(canvas);
+          mountSummit(canvas, {
+            labels: [...box.querySelectorAll<HTMLElement>('[data-milestone]')],
+          });
           box.dataset.live = '';
+          box.closest('section')?.setAttribute('data-summit-live', '');
         })
         .catch(() => {
           // No WebGL: the still image stays in place.

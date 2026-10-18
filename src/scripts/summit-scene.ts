@@ -167,10 +167,33 @@ function buildParticles(count: number) {
 export interface SummitOptions {
   /** Render one frame and stop (used to produce the static fallback image). */
   still?: boolean;
+  /** One element per milestone; the scene positions each over its point on the path. */
+  labels?: HTMLElement[];
+}
+
+/** Where the milestones sit along the path (0 = valley, 1 = summit). */
+const STOPS = [0.14, 0.36, 0.58, 0.8, 1];
+const LEG = 0.85;
+const PAUSE = 0.35;
+
+/** Path progress at `elapsed` seconds: one eased leg per milestone, with a short pause on each. */
+function climbAt(elapsed: number) {
+  let from = 0;
+  for (const stop of STOPS) {
+    if (elapsed < LEG) return from + (stop - from) * easeInOut(clamp01(elapsed / LEG));
+    elapsed -= LEG;
+    if (elapsed < PAUSE) return stop;
+    elapsed -= PAUSE;
+    from = stop;
+  }
+  return 1;
 }
 
 /** Mounts the summit scene in `canvas` and returns a cleanup function. */
-export function mountSummit(canvas: HTMLCanvasElement, { still = false }: SummitOptions = {}) {
+export function mountSummit(
+  canvas: HTMLCanvasElement,
+  { still = false, labels = [] }: SummitOptions = {},
+) {
   const renderer = new WebGLRenderer({
     canvas,
     antialias: true,
@@ -189,6 +212,18 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
   scene.add(buildTerrain());
   const { curve, path, beacon, head, spark, ring } = buildPath();
   scene.add(path, beacon, head, spark, ring);
+
+  // A dot per milestone below the summit (the beacon marks the summit itself).
+  const stops = STOPS.map((u) => curve.getPointAt(u));
+  const dots = stops.slice(0, -1).map((point) => {
+    const dot = new Mesh(
+      new SphereGeometry(0.1, 14, 10),
+      new MeshBasicMaterial({ color: NAVY_LIGHT }),
+    );
+    dot.position.copy(point);
+    scene.add(dot);
+    return dot;
+  });
   const particles = buildParticles(canvas.clientWidth < 1024 ? 400 : 900);
   scene.add(particles);
 
@@ -224,10 +259,10 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
 
-  // Intro: the path climbs from the valley to the summit, then the summit lights up.
+  // Intro: the path climbs from milestone to milestone, then the summit lights up.
   const DELAY = 0.5;
-  const CLIMB = 2.8;
-  const ARRIVE = DELAY + CLIMB;
+  const ARRIVE = DELAY + STOPS.length * LEG + (STOPS.length - 1) * PAUSE;
+  const screen = new Vector3();
   const SPARK_EVERY = 5;
   const SPARK_TRIP = 2.2;
   const cam = camera.position.clone().add(new Vector3(0, 0.6, 2.2));
@@ -249,7 +284,7 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
     last = time;
     const t = clock;
 
-    const climb = easeInOut(clamp01((t - DELAY) / CLIMB));
+    const climb = climbAt(t - DELAY);
     drawPath(path, climb);
     head.visible = climb > 0 && climb < 1;
     head.position.copy(curve.getPointAt(Math.max(climb, 0.001)));
@@ -278,7 +313,13 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
       (spark.material as MeshBasicMaterial).opacity = Math.sin(sparkT * Math.PI);
     }
 
-    // Camera settles in during the climb, then follows the pointer.
+    // Each milestone lights up as the path reaches it.
+    dots.forEach((dot, i) => {
+      const lit = easeOut(clamp01((climb - STOPS[i]) * 40));
+      (dot.material as MeshBasicMaterial).color.copy(NAVY_LIGHT).lerp(ORANGE, lit);
+      dot.scale.setScalar(1 + 0.4 * lit * (1 - clamp01((t - DELAY) / 30)));
+    });
+
     const settle = easeOut(clamp01(t / (ARRIVE + 0.4)));
     const goalX = base.x + pointer.x * 1.6;
     const goalY = base.y - pointer.y * 0.8;
@@ -289,6 +330,19 @@ export function mountSummit(canvas: HTMLCanvasElement, { still = false }: Summit
     camera.lookAt(target);
     particles.rotation.y = t * 0.015;
     renderer.render(scene, camera);
+
+    // Pin each label next to its milestone, flipping to the left near the right edge.
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    labels.forEach((label, i) => {
+      const point = i === STOPS.length - 1 ? beacon.position : stops[i];
+      screen.copy(point).project(camera);
+      const x = ((screen.x + 1) / 2) * w;
+      const y = ((1 - screen.y) / 2) * h;
+      label.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      label.toggleAttribute('data-flip', x > w - 220);
+      label.toggleAttribute('data-on', climb >= STOPS[i] - 0.001);
+    });
   };
   const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
   io.observe(canvas);

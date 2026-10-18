@@ -25,7 +25,7 @@ const services = await getServices(locale);
 
 <BaseLayout locale={locale} alternates={alternatesFor('home')}>
   <section class="relative isolate overflow-hidden bg-navy-900 text-white">
-    <SummitBackdrop />
+    <SummitBackdrop milestones={c.hero.milestones} />
     <div class="container-site relative pt-16 pb-56 sm:pb-64 md:pt-24 lg:pb-72">
       <div class="hero-in max-w-2xl">
         <p class="font-semibold text-white/80">{c.hero.eyebrow}</p>
@@ -41,6 +41,16 @@ const services = await getServices(locale);
             {t('cta.services')}
           </a>
         </div>
+        <ol class="hero-steps mt-10" aria-label={c.hero.milestonesLabel}>
+          {c.hero.milestones.map((m, i) => (
+            <li>
+              <span class="hero-step-dot" aria-hidden="true">
+                {i + 1}
+              </span>
+              {m}
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
