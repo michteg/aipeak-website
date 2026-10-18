@@ -22,3 +22,11 @@ Audit du 17/10/2026 sur l'accueil, les services et les pages légales, en FR et 
 
 - `astro check` : 0 erreur ; Playwright : 33 tests passés (dont axe sur toutes les pages) ; Lighthouse CI : 100 en accessibilité, bonnes pratiques et SEO, 99 à 100 en performance.
 - Captures : `docs/captures/polish-methode-*.png`, `polish-services-survol.png`, `polish-avantages-mobile.png`.
+
+## Passe emil-design-eng (skill d'Emil Kowalski, lu depuis le Mac de Michaud)
+
+| Avant                                                                               | Après                                                                                   | Pourquoi                                                                                                       |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Liens du pied de page, sélecteur de langue : couleur qui change d'un coup au survol | `transition` couleur et fond 150 ms `ease` sur tous les liens                           | Un changement de couleur au survol se fait en `ease`, jamais instantané ni `all`                               |
+| Cartes services : montée, zoom et flèche en 300 ms                                  | 200 ms ease-out                                                                         | Survol vu des dizaines de fois : rester sous 300 ms                                                            |
+| Menu mobile qui apparaît et disparaît sans transition                               | Fondu + descente de 8 px en 220 ms (`@starting-style`), fermeture plus rapide en 150 ms | Les éléments qui apparaissent sans transition paraissent cassés ; la sortie doit être plus rapide que l'entrée |

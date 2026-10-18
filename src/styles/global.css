@@ -47,6 +47,10 @@
   }
   a {
     @apply text-link-700 underline-offset-4;
+    /* Hover colour changes ease in instead of snapping; exact properties, never `all`. */
+    transition-property: color, background-color, text-decoration-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
   }
   :root {
     --focus-ring: var(--color-link-700);
@@ -94,6 +98,35 @@
 }
 
 @layer components {
+  /* Mobile menu: fades and drops in (220 ms), leaves faster (150 ms). */
+  #mobile-menu,
+  #mobile-menu::backdrop {
+    opacity: 0;
+    transition:
+      opacity 150ms var(--ease-out),
+      translate 150ms var(--ease-out),
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+  #mobile-menu {
+    translate: 0 -0.5rem;
+  }
+  #mobile-menu[open],
+  #mobile-menu[open]::backdrop {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 220ms;
+  }
+  @starting-style {
+    #mobile-menu[open],
+    #mobile-menu[open]::backdrop {
+      opacity: 0;
+    }
+    #mobile-menu[open] {
+      translate: 0 -0.5rem;
+    }
+  }
+
   .legal h2 {
     @apply mt-10 text-2xl;
   }
