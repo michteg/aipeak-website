@@ -1,7 +1,7 @@
 ---
 title: 'Business Strategy'
 order: 1
-pillar: strategy
+pillar: diagnosis
 image: ../../../assets/images/services/business-strategy.webp
 summary: 'Know where your company stands, decide where it should go and get a plan to get there.'
 features:

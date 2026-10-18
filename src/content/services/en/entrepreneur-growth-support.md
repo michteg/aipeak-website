@@ -1,7 +1,7 @@
 ---
 title: 'Entrepreneur Growth Support'
-order: 6
-pillar: entrepreneurs
+order: 8
+pillar: success
 image: ../../../assets/images/services/entrepreneur-growth-support.webp
 summary: 'Mentoring, tools and contacts for entrepreneurs who want to go further.'
 features:

@@ -1,6 +1,6 @@
 ---
 title: 'Global Business Strategy'
-order: 8
+order: 4
 pillar: strategy
 image: ../../../assets/images/services/global-business-strategy.webp
 summary: 'Expand beyond your borders: new markets, mergers and acquisitions, partnerships.'

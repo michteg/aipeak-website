@@ -1,6 +1,6 @@
 ---
 title: 'Planification de la croissance'
-order: 4
+order: 3
 pillar: strategy
 image: ../../../assets/images/services/growth-planner.webp
 summary: 'Un plan de croissance concret : quels marchés, quelles offres, quels moyens et dans quel ordre.'

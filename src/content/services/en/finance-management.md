@@ -1,7 +1,7 @@
 ---
 title: 'Finance Management'
-order: 2
-pillar: finance
+order: 5
+pillar: financing
 image: ../../../assets/images/services/finance-management.webp
 summary: 'Healthy finances: understand your figures, control your costs and fund your growth.'
 features:

@@ -1,7 +1,7 @@
 ---
 title: 'Gestion financière'
-order: 2
-pillar: finance
+order: 5
+pillar: financing
 image: ../../../assets/images/services/finance-management.webp
 summary: 'Des finances saines : comprendre vos chiffres, maîtriser vos coûts et financer votre croissance.'
 features:

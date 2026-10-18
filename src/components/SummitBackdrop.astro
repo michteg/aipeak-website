@@ -10,7 +10,7 @@ const { milestones } = Astro.props;
 ---
 
 <!--
-  Decorative "reach the summit" scene behind the home hero.
+  Decorative "reach the summit" scene in the home hero window.
   Every visitor gets the pre-rendered still; capable desktops swap in the live
   WebGL scene once the page has loaded, so the 3D never delays the LCP.
 -->
@@ -19,10 +19,10 @@ const { milestones } = Astro.props;
     src={still}
     alt=""
     widths={[768, 1280, 1920]}
-    sizes="100vw"
+    sizes="(min-width: 1024px) 50vw, 100vw"
     loading="eager"
     decoding="async"
-    class="summit-still absolute inset-x-0 bottom-0 h-[45%] w-full object-cover object-[70%_100%] sm:h-[60%] md:h-full"
+    class="summit-still absolute inset-0 size-full object-cover"
   />
   <canvas class="summit-canvas absolute inset-0 size-full"></canvas>
   <ol class="summit-labels">

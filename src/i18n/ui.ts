@@ -31,6 +31,7 @@ export const ui = {
     'nav.language': 'Language',
     'cta.book': 'Book a free 30-min call',
     'cta.services': 'Explore our services',
+    'cta.pillars': 'See the 5 pillars',
     skip: 'Skip to content',
     'legal.updated': 'Last updated:',
     'footer.tagline': 'AiPeak guides businesses towards their strategic and financial goals.',
@@ -61,6 +62,7 @@ export const ui = {
     'nav.language': 'Langue',
     'cta.book': 'Réserver un appel gratuit de 30 min',
     'cta.services': 'Découvrir nos services',
+    'cta.pillars': 'Voir les 5 piliers',
     skip: 'Aller au contenu',
     'legal.updated': 'Dernière mise à jour :',
     'footer.tagline':

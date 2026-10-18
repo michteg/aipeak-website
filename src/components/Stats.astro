@@ -3,22 +3,39 @@ import type { PageCopy } from '../i18n/pages';
 
 interface Props {
   stats: PageCopy['stats'];
+  /** On the ink band: white figures over an orange rule instead of cards. */
+  dark?: boolean;
 }
-const { stats } = Astro.props;
+const { stats, dark = false } = Astro.props;
 ---
 
-<dl class="grid gap-6 md:grid-cols-3" data-stats>
+<dl class:list={['grid md:grid-cols-3', dark ? 'gap-10 md:gap-0' : 'gap-6']} data-stats>
   {stats.map((s) => (
-    <div data-reveal class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-black/5">
-      <dt class="text-lg font-semibold text-navy-900">{s.label}</dt>
-      <dd class="order-first font-display text-5xl font-semibold text-accent-700 tabular-nums">
+    <div
+      data-reveal
+      class:list={[
+        'flex flex-col',
+        dark
+          ? 'border-t-2 border-accent-500 pt-7 md:pr-10'
+          : 'rounded-2xl bg-white p-6 ring-1 ring-black/5',
+      ]}
+    >
+      <dt class:list={['text-lg font-semibold', dark ? 'text-white' : 'text-navy-900']}>
+        {s.label}
+      </dt>
+      <dd
+        class:list={[
+          'order-first font-display font-bold tracking-tight tabular-nums',
+          dark ? 'text-6xl text-white' : 'text-5xl text-accent-700',
+        ]}
+      >
         {/* The counter is visual only; screen readers get the final value at once. */}
         <span aria-hidden="true" data-count>
           {s.value}
         </span>
         <span class="sr-only">{s.value}</span>
       </dd>
-      <dd class="mt-3 text-slate-600">{s.text}</dd>
+      <dd class:list={['mt-3', dark ? 'text-white/75' : 'text-slate-600']}>{s.text}</dd>
     </div>
   ))}
 </dl>

@@ -1,7 +1,7 @@
 ---
 title: 'Conseil aux projets publics'
 order: 7
-pillar: entrepreneurs
+pillar: execution
 image: ../../../assets/images/services/government-project-consultation.webp
 summary: 'Un accompagnement des projets du secteur public, avec une expertise en biens publics numériques.'
 features:

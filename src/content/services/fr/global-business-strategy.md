@@ -1,6 +1,6 @@
 ---
 title: 'Stratégie internationale'
-order: 8
+order: 4
 pillar: strategy
 image: ../../../assets/images/services/global-business-strategy.webp
 summary: 'Se développer au-delà de vos frontières : nouveaux marchés, fusions et acquisitions, partenariats.'
