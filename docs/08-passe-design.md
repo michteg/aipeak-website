@@ -30,3 +30,18 @@ Audit du 17/10/2026 sur l'accueil, les services et les pages légales, en FR et 
 | Liens du pied de page, sélecteur de langue : couleur qui change d'un coup au survol | `transition` couleur et fond 150 ms `ease` sur tous les liens                           | Un changement de couleur au survol se fait en `ease`, jamais instantané ni `all`                               |
 | Cartes services : montée, zoom et flèche en 300 ms                                  | 200 ms ease-out                                                                         | Survol vu des dizaines de fois : rester sous 300 ms                                                            |
 | Menu mobile qui apparaît et disparaît sans transition                               | Fondu + descente de 8 px en 220 ms (`@starting-style`), fermeture plus rapide en 150 ms | Les éléments qui apparaissent sans transition paraissent cassés ; la sortie doit être plus rapide que l'entrée |
+
+## Passe Impeccable et Taste (skills lus depuis le Mac de Michaud)
+
+Mode Impeccable : « Persuade » (site vitrine), en **raffinement** : identité, logo, textes et photos conservés ; seuls les défauts du « craft floor » sont corrigés. Le lanceur binaire d'Impeccable n'a pas été exécuté (contexte lu directement, comme le prévoit le skill).
+
+| Avant                                                                                 | Après                                                                                     | Règle                                                                        |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Surtitres « Nos services », « Notre histoire » au-dessus des titres                   | Supprimés, le titre parle seul                                                            | Impeccable : pas de kicker au-dessus d'un titre ; Taste : pas de méta-labels |
+| Numéros 01 à 08 sur les cartes services                                               | Supprimés (la méthode garde 01-03 : l'ordre y a un sens)                                  | Impeccable : numéros de section seulement s'ils portent une information      |
+| Cartes de chiffres avec bordure + ombre                                               | Bordure seule                                                                             | Une seule élévation par carte (pas de « ghost card »)                        |
+| Coins à 24 px sur images et bandeaux                                                  | 16 px partout                                                                             | Rayons de carte 12-16 px                                                     |
+| Sélection de texte, curseur, cases et barres de défilement aux couleurs du navigateur | Sélection orange pâle sur marine, curseur et contrôles orange, barre de défilement marine | Les surfaces du navigateur portent aussi la palette                          |
+| Titre principal                                                                       | Vérifié : 2 à 3 lignes de 360 à 1440 px, FR et EN                                         | Taste : titre de hero en 3 lignes maximum                                    |
+
+Gardé volontairement : le surtitre du hero (« Conseil en stratégie et en finance · Kigali »), texte de la première version choisi par Michaud et seule mention de Kigali au-dessus de la ligne de flottaison. Non repris de Taste : GSAP, polices imposées et images picsum, prévus pour un site neuf en React, pas pour le raffinement d'une identité existante.

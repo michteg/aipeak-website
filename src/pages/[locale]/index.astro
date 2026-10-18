@@ -81,7 +81,7 @@ const services = await getServices(locale);
       alt=""
       widths={[400, 640, 800]}
       sizes="(min-width: 1024px) 40vw, 100vw"
-      class="mx-auto aspect-[4/5] w-full max-w-md rounded-3xl object-cover object-[42%_50%]"
+      class="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl object-cover object-[42%_50%]"
     />
   </section>
 
@@ -97,8 +97,7 @@ const services = await getServices(locale);
   </section>
 
   <section class="container-site py-20">
-    <p class="font-semibold text-accent-700">{c.servicesIntro.eyebrow}</p>
-    <h2 class="mt-2 text-3xl md:text-4xl">{c.servicesIntro.title}</h2>
+    <h2 class="text-3xl md:text-4xl">{c.servicesIntro.title}</h2>
     <p class="mt-4 max-w-3xl text-lg text-slate-600">{c.servicesIntro.lead}</p>
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s) => (
@@ -114,11 +113,10 @@ const services = await getServices(locale);
         alt="Michaud TEGERA"
         widths={[400, 640, 800]}
         sizes="(min-width: 1024px) 40vw, 100vw"
-        class="mx-auto aspect-[4/5] w-full max-w-md rounded-3xl object-cover"
+        class="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl object-cover"
       />
       <div>
-        <p class="font-semibold text-white/80">{c.story.eyebrow}</p>
-        <h2 class="mt-2 text-3xl text-white md:text-4xl">{c.story.title}</h2>
+        <h2 class="text-3xl text-white md:text-4xl">{c.story.title}</h2>
         <p class="mt-6 text-lg text-white/85">{c.story.text}</p>
         <a href={pagePath(locale, 'about')} class="btn-primary mt-8">
           {c.story.cta}
