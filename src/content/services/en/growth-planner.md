@@ -1,6 +1,6 @@
 ---
 title: 'Growth Planner'
-order: 4
+order: 3
 pillar: strategy
 image: ../../../assets/images/services/growth-planner.webp
 summary: 'A concrete growth plan: which markets, which offers, which resources and in what order.'

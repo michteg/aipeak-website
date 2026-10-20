@@ -1,7 +1,7 @@
 ---
 title: 'Petites entreprises'
-order: 3
-pillar: entrepreneurs
+order: 2
+pillar: diagnosis
 image: ../../../assets/images/services/small-business.webp
 summary: 'Un accompagnement concret pour les petites entreprises qui veulent vendre plus et mieux travailler.'
 features:

@@ -1,7 +1,7 @@
 ---
 title: 'Gestion de projet'
-order: 5
-pillar: finance
+order: 6
+pillar: execution
 image: ../../../assets/images/services/project-management.webp
 summary: "Des projets livrés dans les délais et le budget, du premier plan jusqu'à la livraison."
 features:

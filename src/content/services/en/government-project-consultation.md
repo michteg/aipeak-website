@@ -1,7 +1,7 @@
 ---
 title: 'Government Project Consultation'
 order: 7
-pillar: entrepreneurs
+pillar: execution
 image: ../../../assets/images/services/government-project-consultation.webp
 summary: 'Support for public sector projects, with a focus on digital public goods.'
 features:

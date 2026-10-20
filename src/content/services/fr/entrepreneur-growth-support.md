@@ -1,7 +1,7 @@
 ---
 title: 'Accompagnement des entrepreneurs'
-order: 6
-pillar: entrepreneurs
+order: 8
+pillar: success
 image: ../../../assets/images/services/entrepreneur-growth-support.webp
 summary: 'Mentorat, outils et contacts pour les entrepreneurs qui veulent aller plus loin.'
 features:

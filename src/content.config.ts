@@ -9,7 +9,7 @@ const services = defineCollection({
     z.object({
       title: z.string(),
       order: z.number(),
-      pillar: z.enum(['strategy', 'finance', 'entrepreneurs']),
+      pillar: z.enum(['diagnosis', 'strategy', 'financing', 'execution', 'success']),
       image: image(),
       summary: z.string(),
       features: z.array(z.object({ title: z.string(), text: z.string() })),

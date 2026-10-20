@@ -1,7 +1,7 @@
 ---
 title: 'Project Management'
-order: 5
-pillar: finance
+order: 6
+pillar: execution
 image: ../../../assets/images/services/project-management.webp
 summary: 'Projects delivered on time and on budget, from the first plan to the final handover.'
 features:

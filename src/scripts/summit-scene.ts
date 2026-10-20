@@ -26,7 +26,7 @@ import {
 const NAVY = new Color('#1f3942');
 const NAVY_LIGHT = new Color('#2f5f70');
 const SNOW = new Color('#a9c4cc');
-const ORANGE = new Color('#f65d36');
+const ORANGE = new Color('#f2643a');
 const GLOW = new Color('#ffb59c');
 
 // Deterministic pseudo-random so the summit has the same shape on every visit.
@@ -228,8 +228,9 @@ export function mountSummit(
   scene.add(particles);
 
   const camera = new PerspectiveCamera(40, 1, 0.1, 60);
-  const base = new Vector3(-1, 5, 13);
-  const target = new Vector3(-2.4, 3.4, -1.5);
+  // Framed for the hero window: the whole path, from the valley to the summit, stays in view.
+  const base = new Vector3(-1.2, 5.6, 14.5);
+  const target = new Vector3(-1.1, 2.6, -1);
   camera.position.copy(base);
   camera.lookAt(target);
 

@@ -6,7 +6,7 @@ export const copy = {
     hero: {
       eyebrow: 'Business & financial consulting · Kigali',
       title: 'Reach your next peak with a clear plan.',
-      lead: 'Strategy, finance and execution support for entrepreneurs, growing companies and public projects across Africa.',
+      lead: 'Strategy, financing and hands-on execution for entrepreneurs, SMEs and public projects across Africa. Five steps, one team, all the way to results.',
       /** The five pillars of an engagement, shown as milestones on the path to the summit. */
       milestones: ['Diagnosis', 'Strategy', 'Financing', 'Execution', 'Success'],
       milestonesLabel: 'Our five-step support',
@@ -63,6 +63,45 @@ export const copy = {
         'You work with the same team from start to finish, from launch and financing to your first steps abroad.',
       ],
     },
+    pillars: {
+      eyebrow: 'Our method',
+      title: 'The five pillars of your climb',
+      lead: 'Each pillar groups our services and ends with something concrete in your hands. You start where you are today, and we stay with you up to the summit.',
+      cta: 'Find my starting point',
+      ctaNote: 'Free 30-minute call, no commitment.',
+      deliverable: 'You get',
+      items: {
+        diagnosis: {
+          promise: 'Know exactly where you stand.',
+          text: 'We study your figures, your market and your organisation to find what holds you back and what can speed you up.',
+          deliverable: 'A written review and your top three priorities',
+        },
+        strategy: {
+          promise: 'Choose a direction and keep to it.',
+          text: 'We build a costed roadmap with you, from your local market to your first steps abroad.',
+          deliverable: 'A 12 to 36-month roadmap',
+        },
+        financing: {
+          promise: 'Find the money that moves the plan.',
+          text: 'We prepare your budget, your cash-flow forecast and the file your bank or investors will read.',
+          deliverable: 'A financing plan ready to send',
+        },
+        execution: {
+          promise: 'Turn the plan into action.',
+          text: 'We run projects with your teams, milestone by milestone, public-sector projects included.',
+          deliverable: 'A dashboard and a monthly review',
+        },
+        success: {
+          promise: 'Measure the results and aim higher.',
+          text: 'We stay at your side as coaches to strengthen what works and prepare your next summit.',
+          deliverable: 'Follow-up for life with your membership',
+        },
+      },
+    },
+    proofTitle: 'Results in figures',
+    storyEyebrow: 'Who we are',
+    teamLead: '4 people · Kigali',
+    finalCta: { eyebrow: 'First step', or: 'Or call us' },
     servicesIntro: {
       title: 'Eight ways we help you grow',
       lead: 'Pick the service that matches where you are today. Not sure which one fits? Ask us during the free call.',
@@ -126,7 +165,7 @@ export const copy = {
     hero: {
       eyebrow: 'Conseil en stratégie et en finance · Kigali',
       title: 'Atteignez votre prochain sommet avec un plan clair.',
-      lead: 'Stratégie, finance et accompagnement à l’exécution pour les entrepreneurs, les entreprises en croissance et les projets publics en Afrique.',
+      lead: 'Stratégie, financement et suivi de l’exécution pour les entrepreneurs, les PME et les projets publics en Afrique. Cinq étapes, une seule équipe, jusqu’aux résultats.',
       milestones: ['Diagnostic', 'Stratégie', 'Financement', 'Mise en œuvre', 'Réussite'],
       milestonesLabel: 'Notre accompagnement en cinq étapes',
     },
@@ -182,6 +221,45 @@ export const copy = {
         'Vous travaillez avec la même équipe du début à la fin, du lancement au financement jusqu’à vos premiers pas à l’international.',
       ],
     },
+    pillars: {
+      eyebrow: 'Notre méthode',
+      title: 'Les 5 piliers de votre ascension',
+      lead: 'Chaque pilier regroupe nos services et se termine par un livrable concret. Vous commencez là où vous en êtes, et nous vous accompagnons jusqu’au sommet.',
+      cta: 'Trouver mon point de départ',
+      ctaNote: 'Appel gratuit de 30 minutes, sans engagement.',
+      deliverable: 'Livrable',
+      items: {
+        diagnosis: {
+          promise: 'Savoir précisément où vous en êtes.',
+          text: 'Nous analysons vos chiffres, votre marché et votre organisation pour repérer ce qui freine et ce qui peut accélérer.',
+          deliverable: 'Un bilan écrit et vos trois priorités',
+        },
+        strategy: {
+          promise: 'Choisir un cap et vous y tenir.',
+          text: 'Nous construisons avec vous une feuille de route chiffrée, du marché local aux premiers pas à l’international.',
+          deliverable: 'Une feuille de route sur 12 à 36 mois',
+        },
+        financing: {
+          promise: 'Trouver l’argent qui fait avancer le plan.',
+          text: 'Nous préparons votre budget, vos prévisions de trésorerie et le dossier que liront la banque ou les investisseurs.',
+          deliverable: 'Un plan de financement prêt à envoyer',
+        },
+        execution: {
+          promise: 'Passer du plan aux actes.',
+          text: 'Nous pilotons les projets avec vos équipes, jalon par jalon, y compris pour les projets publics.',
+          deliverable: 'Un tableau de bord et un point mensuel',
+        },
+        success: {
+          promise: 'Mesurer les résultats et viser plus haut.',
+          text: 'Nous restons à vos côtés en coaching pour consolider ce qui marche et préparer le sommet suivant.',
+          deliverable: 'Un suivi à vie grâce à l’adhésion',
+        },
+      },
+    },
+    proofTitle: 'Nos résultats en chiffres',
+    storyEyebrow: 'Qui nous sommes',
+    teamLead: '4 personnes · Kigali',
+    finalCta: { eyebrow: 'Premier pas', or: 'Ou appelez-nous' },
     servicesIntro: {
       title: 'Huit façons de vous aider à grandir',
       lead: 'Choisissez le service qui correspond à votre situation. Vous hésitez ? Posez-nous la question pendant l’appel gratuit.',
