@@ -8,8 +8,8 @@ const { class: className = '', inverted = false } = Astro.props;
 
 <span class:list={['inline-flex items-center gap-2 font-display text-xl font-semibold', className]}>
   <svg viewBox="0 0 64 64" class="size-8" aria-hidden="true">
-    <rect width="64" height="64" rx="14" fill={inverted ? '#ffffff' : '#1f3942'}></rect>
-    <path d="M12 48 28 18l8 14 4-6 12 22z" fill="#f65d36"></path>
+    <rect width="64" height="64" rx="14" fill={inverted ? '#ffffff' : '#14282f'}></rect>
+    <path d="M12 48 28 18l8 14 4-6 12 22z" fill={inverted ? '#b93e1a' : '#f2643a'}></path>
   </svg>
   <span class={inverted ? 'text-white' : 'text-navy-900'}>AiPeak</span>
 </span>

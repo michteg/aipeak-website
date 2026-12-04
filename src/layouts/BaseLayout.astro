@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+// Preload the two Latin fonts so text does not reflow when they swap in (layout shift).
+import displayLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import bodyLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { locales, type Locale } from '../i18n/ui';
@@ -27,6 +30,8 @@ const canonical = new URL(alternates[locale], site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyLatin} as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
@@ -35,7 +40,7 @@ const canonical = new URL(alternates[locale], site).href;
     ))}
     <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, site).href} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#1f3942" />
+    <meta name="theme-color" content="#14282f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AiPeak" />

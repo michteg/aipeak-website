@@ -1,26 +1,30 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/lexend/wght.css';
-@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
 
 /* Design tokens — see docs/03-plan-developpement.md §3. Contrast ratios are against white. */
 @theme {
-  --color-navy-950: #13252b;
-  --color-navy-900: #1f3942; /* brand navy, 12.2:1 */
+  --color-navy-950: #0e1d22;
+  --color-navy-900: #14282f; /* ink: titles and dark bands, 15:1 */
+  --color-navy-800: #1f3942; /* summit window, matches the 3D scene fog */
   --color-navy-700: #447384;
-  --color-slate-600: #5a6b71; /* secondary text, 5.2:1 on #f7f7f7 */
+  --color-ink-soft: #3f5359; /* body text on light surfaces, 8.3:1 */
+  --color-slate-600: #5b6f75; /* rock: secondary text, 4.8:1 on mist */
   --color-accent-700: #b93e1a; /* CTA background, 5.6:1 */
   --color-accent-800: #9a3315;
-  --color-accent-500: #f65d36; /* decorative only, never behind text */
+  --color-accent-500: #f2643a; /* summit orange: decorative only, never behind text */
   --color-link-700: #0b6fa8; /* links, 5.5:1 */
   --color-brand-600: #0f80c7; /* logo blue, from the official logo */
-  --color-surface: #f7f7f7;
+  --color-surface: #eef3f2; /* mist */
   --color-ink: #0f1c20;
 
-  --font-display: 'Lexend Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
-  --text-display--line-height: 1.08;
+  --text-display: clamp(2.5rem, 1.7rem + 3.2vw, 4rem);
+  --text-display--line-height: 1.02;
 
   --container-site: 80rem;
 
@@ -42,8 +46,11 @@
   h1,
   h2,
   h3 {
-    @apply font-display tracking-tight text-navy-900;
+    @apply font-display font-bold tracking-tight text-navy-900;
     text-wrap: balance;
+  }
+  h1 {
+    letter-spacing: -0.035em;
   }
   a {
     @apply text-link-700 underline-offset-4;
@@ -88,6 +95,11 @@
 
 @utility container-site {
   @apply mx-auto w-full max-w-(--container-site) px-4 sm:px-6 lg:px-8;
+}
+
+/* Small mono label above a heading. */
+@utility eyebrow {
+  @apply font-mono text-sm font-medium tracking-[0.08em] text-accent-700 uppercase;
 }
 
 @utility btn {
@@ -165,58 +177,273 @@
 }
 
 /*
- * "Path to the summit" on the home method: the line fills and each step turns
- * orange as it scrolls into view. Pure CSS scroll-driven animation; browsers
- * without support, and reduced-motion users, see the finished state.
+ * Home hero: eyebrow, title, lead and buttons rise in one after the other on load.
+ * Starts at 1% opacity, not 0, so the title still counts as the LCP element.
  */
-.method-steps > li {
-  position: relative;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in > * {
+    animation-name: hero-in;
+    animation-duration: 700ms;
+    animation-timing-function: var(--ease-out);
+    animation-fill-mode: both;
+  }
+  .hero-in > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .hero-in > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .hero-in > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+  .hero-in > :nth-child(5) {
+    animation-delay: 320ms;
+  }
 }
-/* One segment per step, from this dot's centre to the next one (space-y-8 = 2rem gap). */
-.method-steps > li:not(:last-child)::before {
+@keyframes hero-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(16px);
+  }
+}
+
+/*
+ * Blocks marked data-reveal rise into place as they scroll into view. Pure CSS:
+ * browsers without scroll-driven animations and reduced-motion users see them at rest.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation-name: reveal;
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+}
+
+/*
+ * Hero milestones as a list: shown on phones and wherever the live scene does not run.
+ * Once the scene runs, the labels on the path take over and the list stays for screen readers.
+ */
+.hero-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+.hero-steps > li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border-radius: 999px;
+  background: white;
+}
+.hero-step-dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--color-navy-900);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.hero-steps > li:last-child .hero-step-dot {
+  background: var(--color-accent-700);
+}
+[data-summit-live] .hero-steps {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * The five pillars: a vertical ascent. Each dot sits on an orange rail that fills
+ * as the pillar scrolls into view; the last pillar, the summit, sits on an ink card.
+ */
+.pillar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-bottom: 2.5rem;
+}
+.pillar-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--color-navy-900);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.pillar:not([data-last])::before {
   content: '';
   position: absolute;
-  inset-block: 1.5rem -3.5rem;
-  inset-inline-start: calc(1.5rem - 1px);
+  inset-block: 1.25rem -1.25rem;
+  inset-inline-start: calc(1.25rem - 1px);
   width: 2px;
+  background: var(--color-accent-500);
+}
+.pillar-body {
+  padding-top: 0.25rem;
+}
+.pillar-body h3 {
+  color: var(--color-navy-900);
+}
+.pillar-promise {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-accent-700);
+}
+.pillar-text {
+  margin-top: 0.75rem;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  color: var(--color-ink-soft);
+}
+.pillar-deliverable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.75rem;
+  color: var(--color-navy-900);
+}
+.pillar-deliverable > :first-child {
+  color: var(--color-slate-600);
+}
+.pillar-chip {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-navy-900);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    scale 160ms var(--ease-out);
+}
+.pillar-chip > span {
+  color: var(--color-accent-700);
+  transition: translate 160ms var(--ease-out);
+}
+.pillar-chip:active {
+  scale: 0.97;
+}
+@media (hover: hover) {
+  .pillar-chip:hover {
+    background: color-mix(in oklab, var(--color-surface) 80%, var(--color-navy-700));
+  }
+  .pillar-chip:hover > span {
+    translate: 0.2rem 0;
+  }
+}
+.pillar[data-last] {
+  padding-bottom: 0;
+}
+.pillar[data-last] .pillar-dot {
   background: var(--color-accent-700);
+}
+.pillar[data-last] .pillar-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--color-navy-900);
+}
+.pillar[data-last] .pillar-body h3,
+.pillar[data-last] .pillar-deliverable {
+  color: white;
+}
+.pillar[data-last] .pillar-promise {
+  color: var(--color-accent-500);
+}
+.pillar[data-last] .pillar-text {
+  color: rgb(255 255 255 / 0.8);
+}
+.pillar[data-last] .pillar-deliverable > :first-child {
+  color: rgb(255 255 255 / 0.7);
+}
+.pillar[data-last] .pillar-chip {
+  background: color-mix(in oklab, var(--color-navy-900) 80%, white);
+  color: white;
+  --focus-ring: white;
+}
+.pillar[data-last] .pillar-chip > span {
+  color: var(--color-accent-500);
+}
+@media (min-width: 768px) {
+  .pillar {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: 2rem;
+    padding-bottom: 3.5rem;
+  }
+  .pillar-dot {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1rem;
+  }
+  .pillar:not([data-last])::before {
+    inset-block: 1.75rem -1.75rem;
+    inset-inline-start: calc(1.75rem - 1.5px);
+    width: 3px;
+  }
+  .pillar-body {
+    padding-top: 0.5rem;
+  }
+  .pillar-promise {
+    font-size: 1.25rem;
+  }
+  .pillar[data-last] .pillar-body {
+    padding: 2rem 2.25rem 2.25rem;
+    border-radius: 1.5rem;
+  }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .method-steps > li:not(:last-child)::before {
+    .pillar:not([data-last])::before {
       background:
-        linear-gradient(var(--color-accent-700) 0 0) no-repeat top / 100% 0%,
+        linear-gradient(var(--color-accent-500) 0 0) no-repeat top / 100% 0%,
         var(--color-slate-300);
       /* Longhands only: the minifier would otherwise fold view() into the shorthand,
          which browsers reject. */
-      animation-name: method-fill;
+      animation-name: rail-fill;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 90% cover 55%;
     }
-    .method-step-dot {
-      animation-name: method-dot;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 80% cover 45%;
-    }
   }
 }
-@keyframes method-fill {
+@keyframes rail-fill {
   to {
     background-size:
       100% 100%,
       auto;
-  }
-}
-@keyframes method-dot {
-  0%,
-  60% {
-    background-color: var(--color-navy-900);
-  }
-  100% {
-    background-color: var(--color-accent-700);
   }
 }

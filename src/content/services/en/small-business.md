@@ -1,7 +1,7 @@
 ---
 title: 'Small Business'
-order: 3
-pillar: entrepreneurs
+order: 2
+pillar: diagnosis
 image: ../../../assets/images/services/small-business.webp
 summary: 'Practical support for small businesses that want to sell more and work better.'
 features:

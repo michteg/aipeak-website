@@ -1,7 +1,7 @@
 ---
 title: "Stratégie d'entreprise"
 order: 1
-pillar: strategy
+pillar: diagnosis
 image: ../../../assets/images/services/business-strategy.webp
 summary: "Savoir où en est votre entreprise, décider où elle doit aller et disposer d'un plan pour y arriver."
 features:

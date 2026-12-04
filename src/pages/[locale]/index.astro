@@ -1,16 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
 import Stats from '../../components/Stats.astro';
-import TeamGrid from '../../components/TeamGrid.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import SummitBackdrop from '../../components/SummitBackdrop.astro';
 import { locales, type Locale } from '../../i18n/ui';
 import { alternatesFor, pagePath, useTranslations } from '../../i18n/utils';
 import { pageCopy } from '../../i18n/pages';
-import { getServices } from '../../data/services';
-import methode from '../../assets/images/photos/hero-consultation.webp';
+import { getServices, pillars, serviceSlug, type Pillar } from '../../data/services';
+import { team } from '../../data/team';
+import { site } from '../../data/site';
 import michaud from '../../assets/images/team/michaud-tegera.webp';
 
 export function getStaticPaths() {
@@ -21,110 +19,243 @@ const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
 const c = pageCopy(locale);
 const services = await getServices(locale);
+const pillarIds = Object.keys(pillars) as Pillar[];
 ---
 
 <BaseLayout locale={locale} alternates={alternatesFor('home')}>
-  <section class="relative isolate overflow-hidden bg-navy-900 text-white">
-    <SummitBackdrop />
-    <div class="container-site relative pt-16 pb-56 sm:pb-64 md:pt-24 lg:pb-72">
-      <div class="max-w-2xl">
-        <p class="font-semibold text-white/80">{c.hero.eyebrow}</p>
-        <h1 class="mt-4 text-(length:--text-display) leading-(--text-display--line-height) text-white">
+  <section class="bg-surface">
+    <div class="container-site grid items-center gap-10 pt-10 pb-16 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16 lg:pb-24">
+      <div class="hero-in">
+        <p class="eyebrow">{c.hero.eyebrow}</p>
+        <h1 class="mt-5 text-(length:--text-display) leading-(--text-display--line-height)">
           {c.hero.title}
         </h1>
-        <p class="mt-6 max-w-xl text-lg text-white/85 md:text-xl">{c.hero.lead}</p>
-        <div class="mt-10 flex flex-wrap gap-4">
+        <p class="mt-6 max-w-xl text-lg text-ink-soft md:text-xl">{c.hero.lead}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a href={pagePath(locale, 'contact')} class="btn-primary">
             {t('cta.book')}
           </a>
-          <a href={pagePath(locale, 'services')} class="btn-on-dark">
-            {t('cta.services')}
+          <a href="#piliers" class="btn-secondary">
+            {t('cta.pillars')}
           </a>
+        </div>
+        <dl class="mt-9 flex flex-wrap gap-x-7 gap-y-2">
+          {c.stats.map((s) => (
+            <div class="flex items-baseline gap-1.5">
+              <dt class="order-last text-slate-600">{s.label}</dt>
+              <dd class="font-display text-2xl font-bold text-navy-900 tabular-nums">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div>
+        <div class="summit-window relative isolate aspect-[4/3.6] overflow-hidden rounded-[1.75rem] bg-navy-800 lg:aspect-[16/15]">
+          <SummitBackdrop milestones={c.hero.milestones} />
+          <p
+            class="absolute top-6 left-6 z-10 font-mono text-xs font-medium tracking-[0.08em] text-white/85 uppercase"
+            aria-hidden="true"
+          >
+            {c.hero.milestonesLabel}
+          </p>
+        </div>
+        <ol class="hero-steps mt-5" aria-label={c.hero.milestonesLabel}>
+          {c.hero.milestones.map((m, i) => (
+            <li>
+              <span class="hero-step-dot" aria-hidden="true">
+                {i + 1}
+              </span>
+              {m}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="piliers" class="py-20 md:py-28" aria-labelledby="pillars-title">
+    <div class="container-site grid gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-24">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">{c.pillars.eyebrow}</p>
+        <h2 id="pillars-title" class="mt-4 text-4xl md:text-5xl" data-reveal>
+          {c.pillars.title}
+        </h2>
+        <p class="mt-5 text-lg text-ink-soft">{c.pillars.lead}</p>
+        <div class="mt-8 hidden lg:block">
+          <a href={pagePath(locale, 'contact')} class="btn-primary">
+            {c.pillars.cta}
+          </a>
+          <p class="mt-3 text-sm text-slate-600">{c.pillars.ctaNote}</p>
+        </div>
+      </div>
+
+      <div>
+        <ol class="pillars">
+          {pillarIds.map((id, i) => {
+            const item = c.pillars.items[id];
+            const last = i === pillarIds.length - 1;
+            return (
+              <li class="pillar" data-last={last ? '' : undefined}>
+                <span class="pillar-dot" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div class="pillar-body" data-reveal>
+                  <h3 class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <span class="text-2xl md:text-3xl">{pillars[id][locale]}</span>
+                    <span class="pillar-promise">{item.promise}</span>
+                  </h3>
+                  <p class="pillar-text">{item.text}</p>
+                  <p class="pillar-deliverable">
+                    <span class="font-mono text-xs font-medium tracking-[0.08em] uppercase">
+                      {c.pillars.deliverable}
+                    </span>
+                    <span class="font-semibold">{item.deliverable}</span>
+                  </p>
+                  <ul class="mt-4 flex flex-wrap gap-2">
+                    {services
+                      .filter((s) => s.data.pillar === id)
+                      .map((s) => (
+                        <li>
+                          <a
+                            class="pillar-chip"
+                            href={pagePath(locale, 'services', serviceSlug(s))}
+                          >
+                            {s.data.title}
+                            <span aria-hidden="true">→</span>
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="mt-10 lg:hidden">
+          <a href={pagePath(locale, 'contact')} class="btn-primary w-full sm:w-auto">
+            {c.pillars.cta}
+          </a>
+          <p class="mt-3 text-center text-sm text-slate-600 sm:text-left">{c.pillars.ctaNote}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="border-b border-black/5 bg-surface">
-    <ul class="container-site grid grid-cols-1 gap-x-6 min-[400px]:grid-cols-2 gap-y-3 py-6 font-semibold text-navy-900 md:grid-cols-3 lg:grid-cols-6">
-      {c.benefits.map((b) => (
-        <li class="flex items-center gap-2">
-          <svg viewBox="0 0 20 20" class="size-5 shrink-0 text-accent-700" aria-hidden="true">
-            <path fill="currentColor" d="M8.3 13.6 4.7 10l-1.4 1.4 5 5 9-9-1.4-1.4z" />
-          </svg>
-          {b}
-        </li>
-      ))}
-    </ul>
+  <section class="bg-navy-900 py-20 text-white md:py-26" aria-labelledby="proof-title">
+    <div class="container-site">
+      <h2 id="proof-title" class="sr-only">
+        {c.proofTitle}
+      </h2>
+      <p
+        data-reveal
+        class="max-w-4xl font-display text-2xl leading-tight font-semibold tracking-tight md:text-4xl"
+      >
+        {c.statement}
+      </p>
+      <div class="mt-12 md:mt-14">
+        <Stats stats={c.stats} dark />
+      </div>
+    </div>
   </section>
 
-  <section class="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
-    <div>
-      <h2 class="text-3xl md:text-4xl">{c.method.title}</h2>
-      <p class="mt-4 text-lg text-slate-600">{c.method.lead}</p>
-      <ol class="method-steps mt-10 space-y-8">
+  <section class="py-20 md:py-28">
+    <div class="container-site">
+      <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-20">
+        <Image
+          src={michaud}
+          alt="Michaud TEGERA"
+          widths={[400, 640, 800]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          class="aspect-[6/5] w-full rounded-[1.75rem] object-cover object-top lg:aspect-[13/15]"
+          data-reveal
+        />
+        <div>
+          <p class="eyebrow">{c.storyEyebrow}</p>
+          <h2 class="mt-4 text-4xl md:text-5xl" data-reveal>
+            {c.story.title}
+          </h2>
+          <p class="mt-6 text-lg text-ink-soft">{c.story.text}</p>
+          <figure class="mt-8 border-l-3 border-accent-500 pl-5">
+            <blockquote class="font-display text-xl font-semibold text-navy-900">
+              « {c.about.quote} »
+            </blockquote>
+            <figcaption class="mt-2 text-sm text-slate-600">{c.about.quoteAuthor}</figcaption>
+          </figure>
+          <a
+            href={pagePath(locale, 'about')}
+            class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-700"
+          >
+            {c.story.cta}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-20">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="team-title" class="max-w-2xl text-2xl md:text-3xl">
+            {c.coaching}
+          </h2>
+          <p class="font-mono text-xs font-medium tracking-[0.08em] text-slate-600 uppercase">
+            {c.teamLead}
+          </p>
+        </div>
+        <ul class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {team.map((m) => (
+            <li class="flex items-center gap-4 rounded-2xl bg-surface p-3 lg:p-4" data-reveal>
+              <Image
+                src={m.photo}
+                alt=""
+                widths={[128]}
+                sizes="64px"
+                class="size-14 shrink-0 rounded-full object-cover lg:size-16"
+              />
+              <div>
+                <p class="font-semibold text-navy-900">{m.name}</p>
+                <p class="text-sm text-slate-600">{m.role[locale]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface py-20 md:py-28">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow">{c.finalCta.eyebrow}</p>
+        <h2 class="mt-4 text-4xl md:text-6xl" data-reveal>
+          {c.meeting.title}
+        </h2>
+        <div class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
+          <a href={pagePath(locale, 'contact')} class="btn-primary">
+            {c.meeting.cta}
+          </a>
+          <p class="text-sm text-slate-600">
+            {c.finalCta.or}
+            <a href={site.phone.href} class="block font-mono text-base font-medium text-navy-900">
+              {site.phone.display}
+            </a>
+          </p>
+        </div>
+      </div>
+      <ol class="rounded-3xl bg-white p-2" data-reveal>
         {c.method.steps.map((s, i) => (
-          <li class="flex gap-5">
-            <span class="method-step-dot relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full bg-navy-900 font-display text-lg font-semibold text-white">
-              {String(i + 1).padStart(2, '0')}
+          <li class="flex items-start gap-4 border-b border-black/8 p-5 last:border-0">
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-full bg-navy-900 font-mono text-sm font-medium text-white"
+              aria-hidden="true"
+            >
+              {i + 1}
             </span>
             <div>
-              <h3 class="text-xl">{s.title}</h3>
+              <h3 class="font-sans text-lg font-semibold">{s.title}</h3>
               <p class="mt-1 text-slate-600">{s.text}</p>
             </div>
           </li>
         ))}
       </ol>
     </div>
-    <Image
-      src={methode}
-      alt=""
-      widths={[400, 640, 800]}
-      sizes="(min-width: 1024px) 40vw, 100vw"
-      class="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl object-cover object-[42%_50%]"
-    />
   </section>
-
-  <section class="bg-surface py-20">
-    <div class="container-site">
-      <p class="mx-auto max-w-3xl text-center font-display text-2xl text-navy-900 md:text-3xl">
-        {c.statement}
-      </p>
-      <div class="mt-12">
-        <Stats stats={c.stats} />
-      </div>
-    </div>
-  </section>
-
-  <section class="container-site py-20">
-    <h2 class="text-3xl md:text-4xl">{c.servicesIntro.title}</h2>
-    <p class="mt-4 max-w-3xl text-lg text-slate-600">{c.servicesIntro.lead}</p>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {services.map((s) => (
-        <ServiceCard entry={s} locale={locale} />
-      ))}
-    </div>
-  </section>
-
-  <section class="bg-navy-900 text-white">
-    <div class="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
-      <Image
-        src={michaud}
-        alt="Michaud TEGERA"
-        widths={[400, 640, 800]}
-        sizes="(min-width: 1024px) 40vw, 100vw"
-        class="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl object-cover"
-      />
-      <div>
-        <h2 class="text-3xl text-white md:text-4xl">{c.story.title}</h2>
-        <p class="mt-6 text-lg text-white/85">{c.story.text}</p>
-        <a href={pagePath(locale, 'about')} class="btn-primary mt-8">
-          {c.story.cta}
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <TeamGrid locale={locale} title={c.teamTitle} />
-  <CtaBand locale={locale} />
 </BaseLayout>
